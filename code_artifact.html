@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติวเข้ม Computer Architecture & OS - ครบ 33 สไลด์</title>
+    <!-- โหลด Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- โหลดฟอนต์ภาษาไทย Sarabun และ Prompt -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- โหลด Font Awesome สำหรับไอคอน -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Prompt', sans-serif;
+        }
+        /* ไฮไลต์จุดที่อาจารย์วงแดง/ชี้ลูกศร */
+        .exam-hotspot {
+            border-left: 4px solid #ef4444;
+            background-color: #fef2f2;
+        }
+        .badge-hotspot {
+            background-color: #ef4444;
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-family: 'Prompt', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600 p-2.5 rounded-xl shadow-md">
+                    <i class="fa-solid fa-microchip text-xl text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-bold leading-tight">ติวเข้มสถาปัตยกรรมคอมพิวเตอร์ & OS</h1>
+                    <p class="text-xs text-slate-300">สรุปสอนละเอียดครบ 33 สไลด์ + ห้องจำลอง + แนวข้อสอบปรนัย/อัตนัย</p>
+                </div>
+            </div>
+
+            <!-- Progress Tracker -->
+            <div class="flex items-center gap-3 bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700">
+                <span class="text-xs text-slate-300 font-medium">ความคืบหน้าการอ่าน:</span>
+                <div class="w-24 md:w-32 bg-slate-700 rounded-full h-2.5 overflow-hidden">
+                    <div id="read-progress-bar" class="bg-emerald-400 h-2.5 rounded-full transition-all duration-300" style="width: 16%"></div>
+                </div>
+                <span id="read-progress-text" class="text-xs font-bold text-emerald-400">1/6 บท</span>
+            </div>
+        </div>
+
+        <!-- Mode Switcher Tabs -->
+        <div class="bg-slate-800 border-t border-slate-700">
+            <div class="max-w-7xl mx-auto px-4 flex overflow-x-auto no-scrollbar">
+                <button onclick="switchMainTab('lessons')" id="tab-lessons" class="main-tab-btn px-4 py-3 text-sm font-heading font-medium border-b-2 border-indigo-500 text-white whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-solid fa-book-open"></i> 1. บทเรียนสรุปละเอียด (33 สไลด์)
+                </button>
+                <button onclick="switchMainTab('simulators')" id="tab-simulators" class="main-tab-btn px-4 py-3 text-sm font-heading font-medium border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-solid fa-flask"></i> 2. ห้องจำลอง & เครื่องคิดเลข
+                </button>
+                <button onclick="switchMainTab('mcq')" id="tab-mcq" class="main-tab-btn px-4 py-3 text-sm font-heading font-medium border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-solid fa-list-check"></i> 3. แบบฝึกหัดข้อกา (15 ข้อ)
+                </button>
+                <button onclick="switchMainTab('essay')" id="tab-essay" class="main-tab-btn px-4 py-3 text-sm font-heading font-medium border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square"></i> 4. แบบฝึกหัดข้อเขียน (10 ข้อ)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+
+        <!-- ========================================================= -->
+        <!-- SECTION 1: บทเรียนสรุปละเอียด (ครบ 33 สไลด์ แบ่ง 6 บท) -->
+        <!-- ========================================================= -->
+        <section id="section-lessons" class="space-y-6">
+            <!-- Filter & Chapter Selector -->
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex flex-wrap gap-2" id="chapter-nav">
+                    <button onclick="selectChapter(1)" class="chap-btn px-3 py-2 rounded-xl text-sm font-medium bg-indigo-600 text-white transition" data-chap="1">บทที่ 1: CPU & Bus</button>
+                    <button onclick="selectChapter(2)" class="chap-btn px-3 py-2 rounded-xl text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-chap="2">บทที่ 2: ขยาย Memory & Reliability</button>
+                    <button onclick="selectChapter(3)" class="chap-btn px-3 py-2 rounded-xl text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-chap="3">บทที่ 3: Cache & สูตรคำนวณ</button>
+                    <button onclick="selectChapter(4)" class="chap-btn px-3 py-2 rounded-xl text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-chap="4">บทที่ 4: Paging, TLB & Buddy</button>
+                    <button onclick="selectChapter(5)" class="chap-btn px-3 py-2 rounded-xl text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-chap="5">บทที่ 5: Process & Scheduling</button>
+                    <button onclick="selectChapter(6)" class="chap-btn px-3 py-2 rounded-xl text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-chap="6">บทที่ 6: Pipelining & Hazards</button>
+                </div>
+                <label class="inline-flex items-center gap-2 cursor-pointer text-sm font-medium text-red-600 bg-red-50 px-3 py-2 rounded-xl border border-red-200 self-start md:self-auto">
+                    <input type="checkbox" id="filter-hotspot" onchange="toggleHotspotOnly()" class="rounded text-red-600 focus:ring-red-500">
+                    <i class="fa-solid fa-fire"></i> แสดงเฉพาะจุดที่อาจารย์วง/ชี้เน้น
+                </label>
+            </div>
+
+            <!-- Chapter 1 Content -->
+            <div id="chapter-1" class="chapter-content space-y-6">
+                <div class="bg-gradient-to-r from-indigo-600 to-blue-600 text-white p-6 rounded-2xl shadow-md">
+                    <span class="text-xs uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-lg">สไลด์ที่ 1–4 และ 10–11</span>
+                    <h2 class="text-2xl font-bold mt-2">บทที่ 1: โครงสร้างไมโครโปรเซสเซอร์ วงรอบคำสั่ง และระบบบัส</h2>
+                    <p class="text-indigo-100 text-sm mt-1">เข้าใจองค์ประกอบภายใน CPU การทำงานของรีจิสเตอร์ การไล่คำสั่งทีละขั้น และการสื่อสารผ่านบัส</p>
+                </div>
+
+                <!-- 1.1 โครงสร้างพื้นฐาน -->
+                <div class="lesson-card bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <span class="bg-indigo-100 text-indigo-700 w-7 h-7 rounded-lg flex items-center justify-center text-sm">1.1</span>
+                        โครงสร้างพื้นฐานของไมโครโปรเซสเซอร์ (สไลด์ 1)
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-6 items-center">
+                        <!-- SVG Diagram -->
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <svg viewBox="0 0 400 260" class="w-full h-auto">
+                                <!-- Clock & Cache -->
+                                <rect x="40" y="10" width="80" height="35" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+                                <text x="80" y="32" text-anchor="middle" font-size="13" font-weight="bold" fill="#3730a3">Clock</text>
+                                <line x1="80" y1="45" x2="80" y2="65" stroke="#475569" stroke-width="2"/>
+
+                                <rect x="190" y="10" width="110" height="35" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                                <text x="245" y="32" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">Cache Memory</text>
+                                <line x1="245" y1="45" x2="245" y2="65" stroke="#475569" stroke-width="2"/>
+
+                                <!-- Main CPU Box -->
+                                <rect x="30" y="65" width="280" height="145" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+                                <text x="170" y="198" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">MICROPROCESSOR</text>
+
+                                <!-- ALU -->
+                                <rect x="45" y="80" width="125" height="50" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+                                <text x="107" y="102" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">ALU</text>
+                                <text x="107" y="118" text-anchor="middle" font-size="10" fill="#1e40af">Arithmetic Logic Unit</text>
+
+                                <!-- Registers -->
+                                <rect x="45" y="135" width="125" height="42" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+                                <text x="107" y="160" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">Registers</text>
+
+                                <!-- Control Unit -->
+                                <rect x="180" y="80" width="115" height="97" rx="6" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.5"/>
+                                <text x="237" y="125" text-anchor="middle" font-size="13" font-weight="bold" fill="#6b21a8">Control</text>
+                                <text x="237" y="142" text-anchor="middle" font-size="13" font-weight="bold" fill="#6b21a8">Unit</text>
+
+                                <!-- External Control -->
+                                <line x1="80" y1="210" x2="80" y2="225" stroke="#475569" stroke-width="2"/>
+                                <rect x="40" y="225" width="80" height="28" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+                                <text x="80" y="243" text-anchor="middle" font-size="12" fill="#334155">Control</text>
+
+                                <!-- Buses -->
+                                <line x1="310" y1="95" x2="335" y2="95" stroke="#475569" stroke-width="2"/>
+                                <text x="340" y="99" font-size="11" font-weight="bold" fill="#334155">Data Bus</text>
+
+                                <line x1="310" y1="135" x2="335" y2="135" stroke="#475569" stroke-width="2"/>
+                                <text x="340" y="139" font-size="11" font-weight="bold" fill="#334155">Address Bus</text>
+
+                                <line x1="310" y1="175" x2="335" y2="175" stroke="#475569" stroke-width="2"/>
+                                <text x="340" y="179" font-size="11" font-weight="bold" fill="#334155">Control Bus</text>
+                            </svg>
+                        </div>
+                        <div class="space-y-3 text-sm leading-relaxed">
+                            <div class="p-3 bg-blue-50 rounded-xl border border-blue-100">
+                                <strong class="text-blue-900">1. ALU (Arithmetic Logic Unit):</strong> หน่วยคำนวณทางคณิตศาสตร์ (บวก ลบ คูณ หาร) และเปรียบเทียบทางตรรกะ (AND, OR, NOT, มากกว่า/น้อยกว่า)
+                            </div>
+                            <div class="p-3 bg-purple-50 rounded-xl border border-purple-100">
+                                <strong class="text-purple-900">2. Control Unit (CU):</strong> หน่วยควบคุม ทำหน้าที่แปลรหัสคำสั่งและส่งสัญญาณควบคุมการทำงานของทุกส่วนในระบบ
+                            </div>
+                            <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-100">
+                                <strong class="text-emerald-900">3. Registers:</strong> หน่วยความจำความเร็วสูงขนาดเล็กภายใน CPU ใช้เก็บข้อมูลและที่อยู่ชั่วคราวระหว่างประมวลผล
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                                <strong class="text-slate-900">4. ระบบบัส (System Bus):</strong>
+                                <ul class="list-disc list-inside mt-1 text-slate-700">
+                                    <li><strong>Data Bus:</strong> ส่งข้อมูลไป-กลับ (2 ทิศทาง)</li>
+                                    <li><strong>Address Bus:</strong> ระบุตำแหน่งหน่วยความจำ (1 ทิศทางจาก CPU)</li>
+                                    <li><strong>Control Bus:</strong> ส่งสัญญาณควบคุม เช่น อ่าน/เขียน, Clock</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1.2 Control and Status Register -->
+                <div class="lesson-card bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <span class="bg-indigo-100 text-indigo-700 w-7 h-7 rounded-lg flex items-center justify-center text-sm">1.2</span>
+                        รีจิสเตอร์สำหรับการควบคุมและรายงานสถานะการทำงาน (สไลด์ 2)
+                    </h3>
+                    <div class="grid sm:grid-cols-2 gap-4 text-sm">
+                        <div class="p-4 rounded-xl bg-sky-50 border border-sky-200">
+                            <h4 class="font-bold text-sky-900 text-base">1. Program Counter (PC)</h4>
+                            <p class="text-slate-700 mt-1">เก็บ <strong>"ที่อยู่ (Address) ของคำสั่งที่จะถูกประมวลผลในลำดับถัดไป"</strong> เมื่อดึงคำสั่งปัจจุบันเสร็จ PC จะบวกค่าเพิ่มอัตโนมัติเพื่อชี้คำสั่งถัดไป</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200">
+                            <h4 class="font-bold text-indigo-900 text-base">2. Instruction Register (IR)</h4>
+                            <p class="text-slate-700 mt-1">เก็บ <strong>"ตัวคำสั่งเครื่อง (Opcode + Operand)"</strong> ที่เพิ่งถูกอ่านเข้ามาใน CPU เพื่อรอการถอดรหัส</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+                            <h4 class="font-bold text-amber-900 text-base">3. Memory Address Register (MAR)</h4>
+                            <p class="text-slate-700 mt-1">เก็บ <strong>"ตำแหน่งที่อยู่ที่อ้างถึงในหน่วยความจำหลัก"</strong> (เชื่อมต่อโดยตรงกับ Address Bus)</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <h4 class="font-bold text-emerald-900 text-base">4. Memory Buffer Register (MBR)</h4>
+                            <p class="text-slate-700 mt-1">เก็บ <strong>"ข้อมูล"</strong> เพื่อเตรียมบันทึกลงในหน่วยความจำหลัก หรือเก็บข้อมูลขนาด 1 Word ล่าสุดที่ถูกอ่านเข้ามาใน CPU</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1.3 ตัวอย่างการทำงาน Step 1-6 (จุดเน้นออกสอบ) -->
+                <div class="lesson-card exam-hotspot p-6 rounded-2xl shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <span class="bg-red-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm">1.3</span>
+                            การไล่ลำดับการทำงานของ CPU (Step 1 – Step 6) (สไลด์ 3)
+                        </h3>
+                        <span class="badge-hotspot"><i class="fa-solid fa-star"></i> จุดเน้นออกสอบ (ลูกศรสีแดงชี้)</span>
+                    </div>
+                    <p class="text-sm text-slate-700">
+                        กำหนดรหัสคำสั่ง (Opcode ตัวเลขหลักแรก): <strong><code>1 = Load</code></strong> (ดึงข้อมูลจาก Memory ใส่ AC), <strong><code>2 = Store</code></strong> (นำค่าใน AC ไปเก็บลง Memory), <strong><code>5 = Add</code></strong> (นำข้อมูลจาก Memory มาบวกกับค่าใน AC)
+                    </p>
+
+                    <!-- คำศัพท์สำคัญทั้งหมดในภาพนี้ -->
+                    <div class="bg-white p-4 rounded-xl border border-red-200 space-y-3">
+                        <h4 class="font-bold text-red-800 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-book"></i> รวมคำศัพท์สำคัญทั้งหมดที่ปรากฏในภาพนี้ (Glossary)
+                        </h4>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+                            <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+                                <strong class="text-indigo-700">1. Memory (หน่วยความจำหลัก):</strong> พื้นที่เก็บทั้ง "คำสั่งโปรแกรม" (แถว 300–302) และ "ข้อมูล" (แถว 940–941) โดยแต่ละช่องมีหมายเลขที่อยู่ (Address) กำกับ
+                            </div>
+                            <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+                                <strong class="text-indigo-700">2. CPU Registers (รีจิสเตอร์ในซีพียู):</strong> หน่วยความจำความเร็วสูงขนาดเล็กภายใน CPU ใช้พักคำสั่ง ที่อยู่ และผลลัพธ์ชั่วคราว
+                            </div>
+                            <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+                                <strong class="text-blue-700">3. PC (Program Counter):</strong> รีจิสเตอร์เก็บ "ที่อยู่ (Address) ของคำสั่งถัดไป" ที่ CPU จะไปดึงมาประมวลผล (เริ่มที่ 300 &rarr; 301 &rarr; 302)
+                            </div>
+                            <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+                                <strong class="text-emerald-700">4. AC (Accumulator):</strong> รีจิสเตอร์สะสมผลลัพธ์ ทำหน้าที่เหมือนหน้าจอเครื่องคิดเลข เก็บค่าที่โหลดมาและผลบวกชั่วคราว
+                            </div>
+                            <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+                                <strong class="text-purple-700">5. IR (Instruction Register):</strong> รีจิสเตอร์เก็บ "ตัวรหัสคำสั่ง 4 หลัก" ที่เพิ่งดึงมาจาก Memory (เช่น <code>1940</code>, <code>5941</code>)
+                            </div>
+                            <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+                                <strong class="text-rose-700">6. Opcode & Address (รหัสคำสั่ง 4 หลัก):</strong> <strong>หลักแรก</strong>คือ <em>Opcode</em> (คำสั่ง: <code>1=Load</code>, <code>2=Store</code>, <code>5=Add</code>) และ <strong>3 หลักหลัง</strong>คือ <em>Address</em> ของข้อมูล (เช่น <code>940</code>, <code>941</code>)
+                            </div>
+                        </div>
+                        <div class="p-2.5 bg-amber-50 rounded-lg border border-amber-200 text-xs text-amber-900">
+                            <strong>หลักการทำงาน 2 จังหวะสลับกัน (Instruction Cycle):</strong><br>
+                            • <strong>Fetch Cycle (สเต็ปเลขคี่: Step 1, 3, 5):</strong> CPU อ่านที่อยู่จาก <code>PC</code> &rarr; ไปหยิบคำสั่งจาก <code>Memory</code> มาใส่ใน <code>IR</code> &rarr; แล้วบวกค่า <code>PC</code> เพิ่มขึ้น 1 เพื่อเตรียมพร้อมสำหรับรอบถัดไป<br>
+                            • <strong>Execute Cycle (สเต็ปเลขคู่: Step 2, 4, 6):</strong> CPU แปลรหัส <code>Opcode</code> ใน <code>IR</code> แล้วลงมือทำงานจริงกับข้อมูลที่ <code>Address</code> เป้าหมาย (โหลดใส่ AC / บวกเข้า AC / บันทึกกลับลง Memory)
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs text-left border-collapse bg-white rounded-xl overflow-hidden shadow-sm">
+                            <thead class="bg-slate-800 text-white">
+                                <tr>
+                                    <th class="p-3">นโยบาย (Policy)</th>
+                                    <th class="p-3">หลักการทำงาน</th>
+                                    <th class="p-3">ข้อดี</th>
+                                    <th class="p-3">ข้อเสีย</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr>
+                                    <td class="p-3 font-bold">1. FIFO</td>
+                                    <td class="p-3">ลบข้อมูลที่เข้ามาก่อนสุดออกไปก่อน (Round-robin)</td>
+                                    <td class="p-3 text-emerald-700">ง่ายต่อการทำงาน</td>
+                                    <td class="p-3 text-red-600">ไม่คำนึงถึงการใช้งานล่าสุด อาจลบตัวที่ใช้บ่อย</td>
+                                </tr>
+                                <tr class="bg-red-50/60">
+                                    <td class="p-3 font-bold text-red-700">2. LRU (เน้น)</td>
+                                    <td class="p-3">ลบบล็อกที่ไม่ได้เรียกใช้งานมานานที่สุด ใช้ <strong>USE bit</strong> (เรียกใช้ตั้งเป็น 1 ตัวอื่นในแถวเป็น 0)</td>
+                                    <td class="p-3 text-emerald-700">ประสิทธิภาพสูง อิงการใช้งานจริง</td>
+                                    <td class="p-3 text-red-600">ต้องใช้ฮาร์ดแวร์ซับซ้อนติดตามการใช้งาน</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold">3. Random</td>
+                                    <td class="p-3">เลือกบล็อกที่จะลบแบบสุ่ม</td>
+                                    <td class="p-3 text-emerald-700">ง่ายมาก ไม่ต้องติดตามการใช้งาน</td>
+                                    <td class="p-3 text-red-600">ประสิทธิภาพต่ำ อาจลบข้อมูลสำคัญ</td>
+                                </tr>
+                                <tr class="bg-red-50/60">
+                                    <td class="p-3 font-bold text-red-700">4. LFU (เน้น)</td>
+                                    <td class="p-3">ลบข้อมูลที่ถูกใช้งานน้อยครั้งที่สุด (นับจำนวนครั้ง)</td>
+                                    <td class="p-3 text-emerald-700">เหมาะกับข้อมูลที่มีการใช้งานซ้ำบ่อย</td>
+                                    <td class="p-3 text-red-600">ต้องเก็บสถิติจำนวนครั้ง ทำให้ซับซ้อน</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 text-sm space-y-2">
+                        <h4 class="font-bold text-slate-800">สรุป LFU Cache Elimination Process (สไลด์ 33 - จุดลูกศรสีแดงชี้):</h4>
+                        <p class="text-xs text-slate-700">
+                            เรียงข้อมูลจาก <strong>Front (ความถี่สูงสุด)</strong> ไป <strong>Rear (ความถี่ต่ำสุด)</strong>: เริ่มต้น <code>A(32), B(30), C(26), D(26), E(25)</code><br>
+                            • <strong>Step 1 (เรียก D):</strong> ความถี่ D เพิ่มเป็น <code>27</code> &rarr; <strong>Step 2 (ลูกศรชี้):</strong> เลื่อน <code>D(27)</code> ขึ้นหน้า <code>C(26)</code> แล้วเรียก B ทำให้ B เพิ่มเป็น <code>31</code> &rarr; <strong>Step 3 (เรียก F):</strong> เกิด Miss และแคชเต็ม &rarr; <strong>Step 4 (Eliminate):</strong> ลบตัวที่อยู่ท้ายสุด (Rear) ที่มีความถี่น้อยที่สุดคือ <strong><code>E(25)</code></strong> ออก แล้วใส่ <strong><code>F(1)</code></strong> เข้าไปแทนที่ท้ายแถว
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter 2 Content -->
+            <div id="chapter-2" class="chapter-content hidden space-y-6">
+                <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-6 rounded-2xl shadow-md">
+                    <span class="text-xs uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-lg">สไลด์ที่ 8 และ 17</span>
+                    <h2 class="text-2xl font-bold mt-2">บทที่ 2: การขยายขนาด Memory และความน่าเชื่อถือของระบบ</h2>
+                    <p class="text-emerald-100 text-sm mt-1">การต่อขยายความยาวข้อมูล (Word Length Expansion) และความแตกต่างระหว่าง Reliability กับ Availability</p>
+                </div>
+
+                <!-- 2.1 การขยายความยาวของ Memory -->
+                <div class="lesson-card exam-hotspot p-6 rounded-2xl shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <span class="bg-red-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm">2.1</span>
+                            การขยายความยาวของ Memory (Word Length Expansion) (สไลด์ 8)
+                        </h3>
+                        <span class="badge-hotspot"><i class="fa-solid fa-star"></i> จุดเน้นออกสอบ (ขีดเส้นแดงหัวข้อ)</span>
+                    </div>
+                    <p class="text-sm text-slate-700">
+                        ตัวอย่างการนำชิป <strong>ROM ขนาด 65,536 × 4 จำนวน 2 ตัว</strong> มาต่อร่วมกันเพื่อขยายขนาดความกว้างของข้อมูลให้กลายเป็น <strong>ROM ขนาด 65,536 × 8 จำนวน 1 ชุด</strong>:
+                    </p>
+                    <div class="grid md:grid-cols-3 gap-3 text-xs">
+                        <div class="p-4 rounded-xl bg-white border border-blue-200 space-y-1">
+                            <strong class="text-blue-800 text-sm">1. Address Bus (16 bits)</strong>
+                            <p class="text-slate-700">ต่อสาย Address ทั้ง 16 เส้นเข้ากับทั้ง ROM 1 และ ROM 2 ร่วมกัน เพราะจำนวนตำแหน่งอ้างอิงยังเท่าเดิมคือ 65,536 ตำแหน่ง (2<sup>16</sup>)</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-white border border-purple-200 space-y-1">
+                            <strong class="text-purple-800 text-sm">2. Control Bus</strong>
+                            <p class="text-slate-700">ต่อสายควบคุมร่วมกันทั้ง 2 ชิป เพื่อสั่งให้ ROM 1 และ ROM 2 อ่านและส่งข้อมูลออกมาพร้อมกันในจังหวะเดียว</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-white border border-emerald-200 space-y-1">
+                            <strong class="text-emerald-800 text-sm">3. Data Bus (8 bits)</strong>
+                            <p class="text-slate-700">แยกสายข้อมูล 4 bits จาก ROM 1 และ 4 bits จาก ROM 2 มาต่อเรียงรวมกันกลายเป็นสายข้อมูลขนาด 8 bits</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2.2 Reliability & Availability -->
+                <div class="lesson-card exam-hotspot p-6 rounded-2xl shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <span class="bg-red-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm">2.2</span>
+                            Reliability and Availability (ความน่าเชื่อถือและความพร้อมใช้งาน) (สไลด์ 17)
+                        </h3>
+                        <span class="badge-hotspot"><i class="fa-solid fa-star"></i> จุดเน้นออกสอบ (วงกลมหัวข้อและลูกศรชี้)</span>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4 text-xs">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
+                            <h4 class="font-bold text-indigo-800 text-sm">1. Reliability (ความน่าเชื่อถือ)</h4>
+                            <p class="text-slate-700">ตั้งคำถามว่า <strong>"มีอะไรเสียหายหรือไม่ (Is anything broken?)"</strong> สามารถเพิ่มได้โดย:</p>
+                            <ul class="list-disc list-inside text-slate-700 space-y-1">
+                                <li>ปรับปรุงสภาพแวดล้อมการทำงานให้เหมาะสม</li>
+                                <li>ผลิตและเลือกใช้ชิ้นส่วนที่มีความทนทานสูงขึ้น</li>
+                                <li>ออกแบบระบบให้ใช้จำนวนชิ้นส่วนน้อยลง</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
+                            <h4 class="font-bold text-emerald-800 text-sm">2. Availability (ความพร้อมใช้งาน)</h4>
+                            <p class="text-slate-700">ตั้งคำถามว่า <strong>"ระบบยังพร้อมให้ผู้ใช้ทำงานต่อได้หรือไม่ (Is the system still available to the user?)"</strong></p>
+                            <ul class="list-disc list-inside text-slate-700 space-y-1">
+                                <li>เพิ่มได้โดยการใส่ฮาร์ดแวร์สำรองหรือแก้ไขข้อผิดพลาด เช่น <strong>การเพิ่ม ECC บน Memory</strong></li>
+                                <li class="text-red-600 font-semibold">ข้อควรระวัง: การเพิ่ม Availability ด้วยการเพิ่มชิ้นส่วนฮาร์ดแวร์ อาจส่งผลให้ Reliability ลดลงได้</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter 3 Content -->
+            <div id="chapter-3" class="chapter-content hidden space-y-6">
+                <div class="bg-gradient-to-r from-amber-600 to-orange-600 text-white p-6 rounded-2xl shadow-md">
+                    <span class="text-xs uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-lg">สไลด์ที่ 5–7 และ 26–33</span>
+                    <h2 class="text-2xl font-bold mt-2">บทที่ 3: ลำดับชั้นของ Cache ประสิทธิภาพ Placement และ Replacement</h2>
+                    <p class="text-amber-100 text-sm mt-1">โครงสร้าง L1–L3 Cache สูตร Hit Ratio & AMAT กลไก Cache Miss (02006) และนโยบายแทนที่ข้อมูล</p>
+                </div>
+
+                <!-- 3.1 Cache Hierarchy & Performance -->
+                <div class="lesson-card exam-hotspot p-6 rounded-2xl shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <span class="bg-red-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm">3.1</span>
+                            ลำดับชั้นของแคช และสูตรคำนวณ Hit Ratio & AMAT (สไลด์ 26–29)
+                        </h3>
+                        <span class="badge-hotspot"><i class="fa-solid fa-star"></i> จุดเน้นออกสอบ (วงกลมสูตร Hit Ratio)</span>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4 text-xs">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
+                            <h4 class="font-bold text-amber-800 text-sm">โครงสร้าง L1, L2, L3 Cache (สไลด์ 26)</h4>
+                            <p class="text-slate-700 leading-relaxed">
+                                • <strong>L1 Cache และ L2 Cache:</strong> อยู่ภายในขอบเขตของแต่ละ <strong>Processor Core</strong> เชื่อมต่อตรงกับ Registers และ Functional Units<br>
+                                • <strong>L3 Cache (Shared):</strong> อยู่นอก Core เพื่อใช้ร่วมกันระหว่างคอร์ต่างๆ ภายในชิป Processor ก่อนออกไปยัง Local Memory
+                            </p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-red-200 space-y-2">
+                            <h4 class="font-bold text-red-800 text-sm">สูตรคำนวณสำคัญ (สไลด์ 27–29)</h4>
+                            <p class="text-slate-700 leading-relaxed font-mono">
+                                • Hit Ratio = Hit / (Hit + Miss)<br>
+                                • Miss Ratio = 1 - Hit Ratio<br>
+                                • AMAT = Hit Time + (Miss Ratio × Miss Penalty)
+                            </p>
+                            <p class="text-emerald-700 font-semibold">เกณฑ์มาตรฐาน: ค่า Hit Ratio &ge; 0.9 ถือเป็นอัตราที่ยอมรับได้</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3.2 กลไกเมื่อเกิด Cache Miss (02006) -->
+                <div class="lesson-card exam-hotspot p-6 rounded-2xl shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <span class="bg-red-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm">3.2</span>
+                            กลไกเมื่อเกิด Cache Miss (Address 02006) (สไลด์ 30)
+                        </h3>
+                        <span class="badge-hotspot"><i class="fa-solid fa-star"></i> จุดเน้นออกสอบ (วงกลมแดงทั้งตาราง)</span>
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed bg-white p-4 rounded-xl border border-slate-200">
+                        1. CPU ส่งที่อยู่ฐานแปด <strong><code>02006</code></strong> เข้ามาเก็บใน <strong>Argument Register</strong><br>
+                        2. ค้นหาในตาราง <strong>Cache</strong> (ซึ่งมี Address <code>01000</code>–<code>01004</code>) ไม่พบข้อมูลที่ตรงกัน จึงเกิด <strong>Cache Miss</strong><br>
+                        3. ไปค้นหา Address <strong><code>02006</code></strong> ในตาราง <strong>Main Memory</strong> พบข้อมูลที่เก็บอยู่คือ <strong><code>1470</code></strong><br>
+                        4. คัดลอกทั้ง Address <strong><code>02006</code></strong> และ Data <strong><code>1470</code></strong> มาบันทึกเพิ่มลงในช่องว่างของตาราง Cache <em>(ทดลองกดดูทีละขั้นได้ในแท็บ 2. ห้องทดลองจำลอง!)</em>
+                    </p>
+                </div>
+
+                <!-- 3.3 Placement & Replacement -->
+                <div class="lesson-card exam-hotspot p-6 rounded-2xl shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <span class="bg-red-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm">3.3</span>
+                            Placement Mapping และ Replacement Policy (สไลด์ 5–7 และ 31–33)
+                        </h3>
+                        <span class="badge-hotspot"><i class="fa-solid fa-star"></i> จุดเน้นออกสอบ (วงกลม Placement, LRU, LFU)</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 text-xs space-y-1">
+                        <h4 class="font-bold text-slate-800 text-sm">ประเภทของ Placement Mapping ทั้ง 3 แบบ:</h4>
+                        <p class="text-slate-700">
+                            1. <strong>Direct Mapping:</strong> แมปบล็อกไปยังตำแหน่งเดียวที่ตายตัวใน Cache สูตร: <code>Cache Line = (Block Address) mod (Number of Cache Lines)</code> (ไม่ต้องใช้ Replacement)<br>
+                            2. <strong>Fully Associative Mapping:</strong> เก็บตำแหน่งใดก็ได้ใน Cache ค้นหาแบบ Tag Matching<br>
+                            3. <strong>Set-Associative Mapping:</strong> แบ่ง Cache เป็นหลาย Set แมปบล็อกลง Set ที่กำหนด แต่ภายใน Set เลือกเก็บได้หลายตำแหน่ง
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter 4 Content -->
+            <div id="chapter-4" class="chapter-content hidden space-y-6">
+                <div class="bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white p-6 rounded-2xl shadow-md">
+                    <span class="text-xs uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-lg">สไลด์ที่ 9 และ 12–16</span>
+                    <h2 class="text-2xl font-bold mt-2">บทที่ 4: การจัดการหน่วยความจำเสมือน Paging, TLB และ Buddy System</h2>
+                    <p class="text-purple-100 text-sm mt-1">การแปลง Logical Address เป็น Physical Address, TLB, Second Chance Page Replacement, Belady's Anomaly และ Buddy System</p>
+                </div>
+
+                <!-- 4.1 Paging & TLB -->
+                <div class="lesson-card exam-hotspot p-6 rounded-2xl shadow-sm space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <span class="bg-red-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm">4.1</span>
+                            การแปลงที่อยู่ผ่าน Page Table และ TLB (สไลด์ 12 & 14)
+                        </h3>
+                        <span class="badge-hotspot"><i class="fa-solid fa-star"></i> จุดเน้นออกสอบ (วงกลม Page Table & แผนภาพ TLB)</span>
+                    </div>
+
+                    <!-- 1. กลไก Page Table Hardware พร้อม SVG ประกอบ -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-4">
+                        <h4 class="font-bold text-purple-800 text-base">1. กลไกของ Page Table Hardware (Paging Hardware — สไลด์ 12)</h4>
+                        <div class="grid lg:grid-cols-2 gap-6 items-center">
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                <svg viewBox="0 0 430 230" class="w-full h-auto">
+                                    <!-- CPU -->
+                                    <rect x="10" y="35" width="55" height="50" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+                                    <text x="37" y="64" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">CPU</text>
+                                    <line x1="65" y1="60" x2="85" y2="60" stroke="#334155" stroke-width="2"/>
+
+                                    <!-- Logical Address -->
+                                    <text x="115" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">logical</text>
+                                    <text x="115" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">address</text>
+                                    <rect x="85" y="45" width="30" height="28" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+                                    <text x="100" y="63" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af">p</text>
+                                    <rect x="115" y="45" width="30" height="28" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                                    <text x="130" y="63" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">d</text>
+
+                                    <!-- Arrow d straight to Physical Address -->
+                                    <polyline points="130,45 130,22 255,22 255,45" fill="none" stroke="#d97706" stroke-width="2"/>
+                                    <polygon points="255,45 251,38 259,38" fill="#d97706"/>
+
+                                    <!-- Arrow p down to Page Table -->
+                                    <polyline points="100,73 100,152 155,152" fill="none" stroke="#2563eb" stroke-width="2"/>
+                                    <polygon points="155,152 148,148 148,156" fill="#2563eb"/>
+
+                                    <!-- Page Table -->
+                                    <rect x="155" y="105" width="55" height="90" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                                    <line x1="155" y1="125" x2="210" y2="125" stroke="#0284c7" stroke-width="1"/>
+                                    <line x1="155" y1="142" x2="210" y2="142" stroke="#0284c7" stroke-width="1.5"/>
+                                    <rect x="155" y="142" width="55" height="20" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
+                                    <text x="182" y="156" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">f</text>
+                                    <line x1="155" y1="178" x2="210" y2="178" stroke="#0284c7" stroke-width="1"/>
+                                    <text x="138" y="132" font-size="12" font-weight="bold" fill="#0369a1">p {</text>
+
+                                    <!-- Red Circle Highlight around page table label -->
+                                    <text x="182" y="213" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">page table</text>
+                                    <ellipse cx="182" cy="209" rx="45" ry="15" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+
+                                    <!-- Arrow f up to Physical Address -->
+                                    <polyline points="210,152 225,152 225,73" fill="none" stroke="#16a34a" stroke-width="2"/>
+                                    <polygon points="225,73 221,80 229,80" fill="#16a34a"/>
+
+                                    <!-- Physical Address -->
+                                    <text x="240" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">physical</text>
+                                    <text x="240" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">address</text>
+                                    <rect x="210" y="45" width="30" height="28" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+                                    <text x="225" y="63" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">f</text>
+                                    <rect x="240" y="45" width="30" height="28" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                                    <text x="255" y="63" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">d</text>
+
+                                    <!-- Arrow to Physical Memory -->
+                                    <line x1="270" y1="59" x2="345" y2="59" stroke="#334155" stroke-width="2"/>
+                                    <polygon points="345,59 338,55 338,63" fill="#334155"/>
+                                    <text x="307" y="42" text-anchor="middle" font-size="9" font-family="monospace" fill="#475569">f0000...0000</text>
+                                    <text x="307" y="78" text-anchor="middle" font-size="9" font-family="monospace" fill="#475569">f1111...1111</text>
+
+                                    <!-- Physical Memory -->
+                                    <rect x="345" y="15" width="75" height="175" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+                                    <line x1="345" y1="45" x2="420" y2="45" stroke="#475569" stroke-width="1.5"/>
+                                    <rect x="345" y="45" width="75" height="30" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+                                    <text x="382" y="64" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">Frame f</text>
+                                    <line x1="345" y1="130" x2="420" y2="130" stroke="#475569" stroke-width="1.5"/>
+                                    <text x="382" y="205" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">physical</text>
+                                    <text x="382" y="218" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">memory</text>
+                                </svg>
+                            </div>
+                            <div class="text-xs text-slate-700 space-y-2 leading-relaxed">
+                                <p>• <strong>CPU</strong> สร้างที่อยู่เสมือน (<strong>Logical Address</strong>) แบ่งเป็น 2 ส่วน คือ <strong><code>p</code> (Page Number)</strong> และ <strong><code>d</code> (Page Offset)</strong></p>
+                                <p>• <strong>Page Table (สมุดแปลงรหัส):</strong> นำค่า <code>p</code> มาใช้เป็นดัชนีชี้แถวใน Page Table เพื่อดึงหมายเลขเฟรมจริงใน RAM (<strong><code>f</code></strong>) ออกมา</p>
+                                <p>• <strong>Physical Address:</strong> เกิดจากการนำ <code>f</code> มาวางต่อหน้า <code>d</code> ตัวเดิม (<code>f, d</code>) โดยค่า <code>d</code> ไม่เปลี่ยนแปลงเพราะขนาดของ Page และ Frame เท่ากัน</p>
+                                <p>• <strong>ขอบเขตเฟรมใน Physical Memory:</strong> ตั้งแต่ตำแหน่งเริ่มต้น <code>f0000...0000</code> ถึงตำแหน่งสุดท้าย <code>f1111...1111</code> โดยค่า <code>d</code> จะระบุบรรทัดที่เจาะจงภายในเฟรม <code>f</code> นั้น</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. กลไก TLB -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-3">
+                        <h4 class="font-bold text-indigo-800 text-base">2. บัฟเฟอร์ค้นหาที่อยู่ TLB (Translation Lookaside Buffer — สไลด์ 14)</h4>
+                        <div class="grid md:grid-cols-3 gap-3 text-xs">
+                            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+                                <div class="font-bold text-emerald-900 text-sm">กรณีที่ 1: TLB Hit (เร็วที่สุด)</div>
+                                <p class="text-slate-700">CPU ส่ง <code>Page #</code> ไปค้นหาใน <strong>TLB</strong> พร้อมกันทุกช่อง หากพบจะได้ <code>Frame #</code> ออกมาทันที แล้วนำไปรวมกับ <code>Offset</code> เป็น <strong>Real Address</strong> เพื่อวิ่งตรงเข้า <strong>Main Memory</strong> โดยไม่ต้องเปิด Page Table</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-1">
+                                <div class="font-bold text-amber-900 text-sm">กรณีที่ 2: TLB Miss (ปานกลาง)</div>
+                                <p class="text-slate-700">หากค้นหาใน TLB ไม่พบ ลูกศรจะวิ่งลงมาค้นหาใน <strong>Page Table</strong> แทน เมื่อเจอ <code>Frame #</code> ก็นำไปรวมกับ <code>Offset</code> เป็น <strong>Real Address</strong> เข้าสู่ Main Memory (พร้อมบันทึกลง TLB ไว้ใช้ครั้งถัดไป)</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 space-y-1">
+                                <div class="font-bold text-rose-900 text-sm">กรณีที่ 3: Page Fault (ช้าที่สุด)</div>
+                                <p class="text-slate-700">หากเปิดดูใน Page Table แล้วพบว่าหน้านั้นยังไม่อยู่ใน RAM จะเกิด <strong>Page Fault</strong> ระบบต้องโหลดหน้านั้นจาก <strong>Secondary Memory</strong> (<code>Load Page</code>) ขึ้นมาใส่ใน <strong>Main Memory</strong> ก่อน</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4.2 Second Chance & Belady's Anomaly -->
+                <div class="lesson-card exam-hotspot p-6 rounded-2xl shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <span class="bg-red-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm">4.2</span>
+                            การสับเปลี่ยนหน้าแบบ Second Chance และ Belady's Anomaly (สไลด์ 9, 13, 15)
+                        </h3>
+                        <span class="badge-hotspot"><i class="fa-solid fa-star"></i> จุดเน้นออกสอบ (วงกรอบแดงทั้งหน้า)</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 text-sm space-y-2">
+                        <h4 class="font-bold text-slate-800">1. เทคนิคจัดการ Page Fault และ Clock Algorithm (สไลด์ 15)</h4>
+                        <p class="text-xs text-slate-700">
+                            • <strong>FIFO:</strong> เฟรมที่เข้ามาก่อนถูกแทนที่ก่อน | <strong>Optimal:</strong> แทนที่เฟรมที่ไม่ถูกใช้อีกเลยในอนาคต (ดีสุดแต่ทำจริงไม่ได้) | <strong>LRU:</strong> แทนที่เฟรมที่ไม่ได้ใช้นานที่สุด<br>
+                            • <strong>Clock Algorithm:</strong> ปรับปรุงจาก LRU โดยใช้ <strong>Reference bit</strong> และ <strong>Modified bit</strong> ร่วมกันตัดสินใจ
+                        </p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 text-sm space-y-2">
+                        <h4 class="font-bold text-rose-800">2. การสับเปลี่ยนหน้าแบบให้โอกาสครั้งที่สอง (Second Chance) (สไลด์ 13)</h4>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            จากลำดับหน้า <code>0 4 1 4 2 4 3 4 2 4 0 4 1 4 2 4 3 4</code> (ขนาด 3 เฟรม) เกิด <strong>Page Fault (Pf) = 9 ครั้ง</strong>:<br>
+                            • หน้าใหม่ที่เข้ามาจะมีบิตอ้างอิงเป็น <code>0</code> เช่น <code>0(0)</code> หากมีการเรียกซ้ำขณะอยู่ในเฟรม บิตจะเปลี่ยนเป็น <code>1</code> เช่น <code>4(1)</code> (ได้เกราะป้องกัน)<br>
+                            • เมื่อเฟรมเต็มและต้องเอาหน้าออก ระบบจะไล่ตรวจตามคิว FIFO: ถ้าบิตเป็น <code>0</code> เอาออกทันที แต่ถ้าบิตเป็น <code>1</code> จะให้ <strong>"2nd chance!"</strong> โดยลดบิตจาก <code>1</code> เป็น <code>0</code> แล้วข้ามไปเอาหน้าถัดไปออกแทน <em>(สามารถกดเล่นทีละขั้นได้ในแท็บ 2. ห้องทดลองจำลอง!)</em>
+                        </p>
+                    </div>
+                    <div class="bg-amber-50 p-4 rounded-xl border border-amber-200 text-sm">
+                        <h4 class="font-bold text-amber-900">3. ปรากฏการณ์ Belady's Anomaly (สไลด์ 9 — วงกรอบแดง)</h4>
+                        <p class="text-xs text-slate-800 mt-1">
+                            คือปรากฏการณ์ที่ <strong>การเพิ่มจำนวนเฟรมหน่วยความจำให้กับกระบวนการหนึ่ง กลับส่งผลให้เกิดจำนวน Page Fault มากขึ้น</strong> (มักเกิดกับ FIFO) โดยปรากฏการณ์นี้ <strong>จะไม่เกิดขึ้น</strong> กับอัลกอริทึมประเภท <strong>Stack Algorithms</strong> เช่น <strong>LRU</strong> หรือ <strong>Optimal Page Replacement</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 4.3 Buddy System -->
+                <div class="lesson-card exam-hotspot p-6 rounded-2xl shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <span class="bg-red-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm">4.3</span>
+                            การจัดการหน่วยความจำแบบ Buddy System (สไลด์ 16)
+                        </h3>
+                        <span class="badge-hotspot"><i class="fa-solid fa-star"></i> จุดเน้นออกสอบ (วงกลมสีแดงกลางตาราง)</span>
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed bg-white p-4 rounded-xl border border-slate-200">
+                        เริ่มต้นจากบล็อกใหญ่ขนาด <strong>1 MB (1024K)</strong> แบ่งครึ่งเป็นขนาด $2^n$ เมื่อมีการจอง (Request) และรวมเฉพาะ <strong>"คู่แฝด (Buddy)"</strong> ที่แบ่งมาจากก้อนเดียวกันเมื่อมีการคืน (Release):<br>
+                        • <code>request 100K (A)</code> &rarr; แบ่งครึ่ง 1MB &rarr; 512K &rarr; 256K &rarr; จอง <strong>A = 128K</strong> (เหลือว่าง 128K, 256K, 512K)<br>
+                        • <code>request 240K (B)</code> &rarr; จอง <strong>B = 256K</strong> | <code>request 64K (C)</code> &rarr; แบ่งช่อง 128K เป็น 64K สองช่อง จอง <strong>C = 64K</strong><br>
+                        • <code>request 256K (D)</code> &rarr; แบ่งช่อง 512K เป็น 256K สองช่อง จอง <strong>D = 256K</strong><br>
+                        • <code>release B</code>, <code>release A</code> &rarr; คืนพื้นที่ แต่ยังไม่รวมกันเพราะติด C(64K) | <code>request 75K (E)</code> &rarr; จอง <strong>E = 128K</strong> ช่องแรก<br>
+                        • <code>release C</code> &rarr; ช่อง 64K + 64K รวมเป็น 128K | <code>release E</code> &rarr; 128K + 128K + 256K รวมเป็น 512K | <code>release D</code> &rarr; 512K + 512K รวมกลับเป็น <strong>1 MB</strong> สมบูรณ์ <em>(ทดลองกดดูแถบหน่วยความจำทีละขั้นได้ในแท็บ 2!)</em>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Chapter 5 Content -->
+            <div id="chapter-5" class="chapter-content hidden space-y-6">
+                <div class="bg-gradient-to-r from-cyan-600 to-sky-600 text-white p-6 rounded-2xl shadow-md">
+                    <span class="text-xs uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-lg">สไลด์ที่ 18 และ 19</span>
+                    <h2 class="text-2xl font-bold mt-2">บทที่ 5: โปรเซสและการจัดเวลาซีพียู (Process State & CPU Scheduling)</h2>
+                    <p class="text-cyan-100 text-sm mt-1">วงจรชีวิตและสถานะของโปรเซส พร้อมอัลกอริทึมการจัดคิวให้ CPU ทำงาน</p>
+                </div>
+
+                <!-- 5.1 Process State -->
+                <div class="lesson-card bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <span class="bg-cyan-100 text-cyan-800 w-7 h-7 rounded-lg flex items-center justify-center text-sm">5.1</span>
+                        แผนภาพสถานะโปรเซส (Process State) (สไลด์ 19)
+                    </h3>
+                    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
+                        <div class="p-3 bg-slate-50 rounded-xl border"><strong>1. NEW &rarr; Ready (Admit):</strong> โปรเซสถูกสร้างใหม่และได้รับอนุมัติเข้าคิวรอพร้อมทำงาน</div>
+                        <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200"><strong>2. Ready &rarr; Running (Dispatch):</strong> ตัวจัดตารางเวลาเลือกโปรเซสเข้าทำงานใน CPU</div>
+                        <div class="p-3 bg-amber-50 rounded-xl border border-amber-200"><strong>3. Running &rarr; Ready (Timeout):</strong> โปรเซสทำงานครบโควตาเวลาที่กำหนด ถูกสลับกลับไปรอคิว</div>
+                        <div class="p-3 bg-rose-50 rounded-xl border border-rose-200"><strong>4. Running &rarr; Blocked/Waiting (Event Wait):</strong> โปรเซสหยุดรอเหตุการณ์หรือรอ I/O</div>
+                        <div class="p-3 bg-blue-50 rounded-xl border border-blue-200"><strong>5. Blocked &rarr; Ready (Event Occur):</strong> เหตุการณ์ที่รอเสร็จสิ้น กลับไปรอคิวพร้อมทำงาน</div>
+                        <div class="p-3 bg-purple-50 rounded-xl border border-purple-200"><strong>6. Blocked &harr; Suspend (Suspend / Activate):</strong> พักโปรเซสลงหน่วยความจำสำรองชั่วคราว และปลุกกลับมา</div>
+                    </div>
+                </div>
+
+                <!-- 5.2 CPU Scheduling -->
+                <div class="lesson-card exam-hotspot p-6 rounded-2xl shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <span class="bg-red-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm">5.2</span>
+                            การจัดเวลาซีพียู (CPU Scheduling) (สไลด์ 18)
+                        </h3>
+                        <span class="badge-hotspot"><i class="fa-solid fa-star"></i> จุดเน้นออกสอบ (วงกลมหัวข้อ CPU Scheduling)</span>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4 text-sm">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <h4 class="font-bold text-cyan-800 mb-2">ประเภทของ CPU Scheduling:</h4>
+                            <ul class="list-disc list-inside space-y-1 text-slate-700 text-xs">
+                                <li><strong>Preemptive (แทรกกลางคันได้):</strong> สามารถหยุดการทำงานของกระบวนการหนึ่งชั่วคราว เพื่อให้กระบวนการอื่นเข้ามาทำงานแทนได้</li>
+                                <li><strong>Non-preemptive (แทรกไม่ได้):</strong> ไม่สามารถหยุดการทำงานของกระบวนการหนึ่งได้ จนกว่าจะทำงานเสร็จหรือหยุดรอ I/O เอง</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <h4 class="font-bold text-indigo-800 mb-2">ตัวอย่างอัลกอริทึมทั้ง 5 แบบ:</h4>
+                            <ul class="list-disc list-inside space-y-1 text-slate-700 text-xs">
+                                <li><strong>First-Come, First-Served (FCFS):</strong> เข้าคิวก่อนได้ทำงานก่อน</li>
+                                <li><strong>Shortest Job First (SJF):</strong> งานที่ใช้เวลาสั้นที่สุดได้ทำก่อน</li>
+                                <li><strong>Priority Scheduling:</strong> งานที่มีความสำคัญสูงสุดได้ทำก่อน</li>
+                                <li><strong>Round Robin:</strong> แบ่งเวลาให้แต่ละกระบวนการเท่าๆ กัน</li>
+                                <li><strong>Multilevel Queue Scheduling:</strong> แบ่งเป็นหลายคิวและใช้อัลกอริทึมต่างกันในแต่ละคิว</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter 6 Content -->
+            <div id="chapter-6" class="chapter-content hidden space-y-6">
+                <div class="bg-gradient-to-r from-rose-600 to-pink-600 text-white p-6 rounded-2xl shadow-md">
+                    <span class="text-xs uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-lg">สไลด์ที่ 20–25</span>
+                    <h2 class="text-2xl font-bold mt-2">บทที่ 6: การทำงานแบบไปป์ไลน์และอุปสรรค (Pipelining & Hazards)</h2>
+                    <p class="text-rose-100 text-sm mt-1">5 ขั้นตอนของ Pipeline, Structural/Data/Control Hazards และวิธีแก้ Data Hazards (Stalling, Forwarding, Reordering)</p>
+                </div>
+
+                <!-- 6.1 5 Steps & Types of Hazards -->
+                <div class="lesson-card exam-hotspot p-6 rounded-2xl shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <span class="bg-red-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm">6.1</span>
+                            5 ขั้นตอนของไปป์ไลน์ และประเภทของ Hazards (สไลด์ 20 & 25)
+                        </h3>
+                        <span class="badge-hotspot"><i class="fa-solid fa-star"></i> จุดเน้นออกสอบ (ขีดเส้นแดง 5 Steps & วงกลม Hazards)</span>
+                    </div>
+                    <div class="grid sm:grid-cols-5 gap-2 text-xs text-center">
+                        <div class="p-3 bg-white rounded-xl border border-indigo-200">
+                            <div class="font-bold text-indigo-700 text-sm">1. IF</div>
+                            <div class="font-semibold">Instruction Fetch</div>
+                            <p class="text-slate-600 mt-1">รับคำสั่งใหม่จาก Memory หรือ Cache</p>
+                        </div>
+                        <div class="p-3 bg-white rounded-xl border border-blue-200">
+                            <div class="font-bold text-blue-700 text-sm">2. ID</div>
+                            <div class="font-semibold">Instruction Decode</div>
+                            <p class="text-slate-600 mt-1">ถอดรหัสคำสั่ง & อ่านค่า Register File</p>
+                        </div>
+                        <div class="p-3 bg-white rounded-xl border border-emerald-200">
+                            <div class="font-bold text-emerald-700 text-sm">3. EX</div>
+                            <div class="font-semibold">Execution</div>
+                            <p class="text-slate-600 mt-1">คำนวณตาม Opcode และ Operands โดย ALU</p>
+                        </div>
+                        <div class="p-3 bg-white rounded-xl border border-amber-200">
+                            <div class="font-bold text-amber-700 text-sm">4. MEM</div>
+                            <div class="font-semibold">Memory Access</div>
+                            <p class="text-slate-600 mt-1">เข้าถึงหน่วยความจำเพื่ออ่าน/เขียนข้อมูล</p>
+                        </div>
+                        <div class="p-3 bg-white rounded-xl border border-rose-200">
+                            <div class="font-bold text-rose-700 text-sm">5. WB</div>
+                            <div class="font-semibold">Write Back</div>
+                            <p class="text-slate-600 mt-1">เขียนผลลัพธ์กลับลงรีจิสเตอร์</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 text-xs space-y-1">
+                        <p><strong>หมายเหตุ Single-Cycle Processor:</strong> ทั้ง 5 ขั้นตอนจะถูกประมวลผลให้เสร็จใน <strong>1 Clock Cycle เดียว</strong> โดยไม่ซ้อนเหลื่อมคำสั่ง</p>
+                        <p><strong>ประเภทของ Pipeline Hazards 3 ชนิด (สไลด์ 20):</strong> 1) <strong>Structural Hazards</strong> (แย่งใช้ฮาร์ดแวร์พร้อมกัน) 2) <strong>Data Hazards</strong> (ข้อมูลยังไม่พร้อมใช้งาน) 3) <strong>Control Hazards</strong> (คำสั่งเงื่อนไข/กระโดดเปลี่ยนเส้นทาง)</p>
+                    </div>
+                </div>
+
+                <!-- 6.2 เจาะลึก Data Hazards & Solutions -->
+                <div class="lesson-card exam-hotspot p-6 rounded-2xl shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <span class="bg-red-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm">6.2</span>
+                            การวิเคราะห์ Data Hazards และวิธีแก้ไข 3 รูปแบบ (สไลด์ 21–24)
+                        </h3>
+                        <span class="badge-hotspot"><i class="fa-solid fa-star"></i> จุดเน้นออกสอบ (ชี้ลูกศรตาราง & วงกลม Stalling/Bubble)</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 text-xs space-y-2">
+                        <h4 class="font-bold text-slate-800 text-sm">วิเคราะห์ปัญหาจากตารางเวลา t1 – t9 (สไลด์ 21):</h4>
+                        <p class="text-slate-700">
+                            คำสั่งแรก <code>ADD R3, R6, R5</code> จะเขียนผลลัพธ์ลง <strong>R3 เสร็จสิ้นในขั้นตอน RW ที่จังหวะ t5</strong>:<br>
+                            • คำสั่ง <code>SUB R4, R3, R5</code> (อ่าน R3 ใน ID ที่ <strong>t3</strong>), <code>OR R6, R3, R7</code> (อ่านที่ <strong>t4</strong>), <code>AND R8, R3, R9</code> (อ่านที่ <strong>t5</strong>) &rarr; <strong>เกิด Data Hazard ทั้ง 3 คำสั่ง</strong> เพราะอ่านค่า R3 ก่อนที่ ADD จะเขียนเสร็จ<br>
+                            • คำสั่ง <code>XOR R10, R3, R11</code> (อ่าน R3 ใน ID ที่ <strong>t6</strong>) &rarr; <strong>ไม่เกิด Hazard</strong> เพราะอ่านหลังจาก t5 ที่เขียนเสร็จแล้ว
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-4 text-xs">
+                        <div class="bg-white p-4 rounded-xl border border-red-200 space-y-1">
+                            <h4 class="font-bold text-red-700 text-sm">1. Stalling (วงกลมเน้น)</h4>
+                            <p class="text-slate-700">แทรกจังหวะว่าง (<strong>BUBBLE</strong>) คั่นกลางเพื่อหน่วงเวลาให้คำสั่งแรกเขียนค่าเสร็จก่อน (เช่น <code>add $s0</code> ตามด้วย <code>sub $t2, $s0, $t3</code> ต้องแทรก 2 Stall/Bubble เพื่อให้เขียน <code>$s0</code> เสร็จก่อนอ่าน)</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-blue-200 space-y-1">
+                            <h4 class="font-bold text-blue-700 text-sm">2. Forwarding (Bypassing)</h4>
+                            <p class="text-slate-700">เชื่อมต่อเส้นทางฮาร์ดแวร์ส่งค่าผลลัพธ์ใหม่ที่คำนวณเสร็จแล้วไปยังขั้นตอนถัดไปโดยตรงทันที โดยไม่ต้องรอขั้นตอน Write Back</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-emerald-200 space-y-1">
+                            <h4 class="font-bold text-emerald-700 text-sm">3. Reordering (สไลด์ 24)</h4>
+                            <p class="text-slate-700">สลับเอาคำสั่งที่ไม่เกี่ยวข้องกันมาคั่นกลาง เช่น เดิม <code>ADD R1...</code> &rarr; <code>SUB R4, R1...</code> &rarr; <code>AND R6, R7, R8</code> ให้สลับเอา <strong><code>AND R6, R7, R8</code></strong> มาอยู่ตรงกลางแทน</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 2: ห้องทดลองจำลอง & เครื่องคิดเลข (Interactive) -->
+        <!-- ========================================================= -->
+        <section id="section-simulators" class="hidden space-y-6">
+            <div class="bg-slate-900 text-white p-6 rounded-2xl shadow-md">
+                <h2 class="text-2xl font-bold flex items-center gap-2"><i class="fa-solid fa-flask text-indigo-400"></i> ห้องทดลองจำลองการทำงาน & เครื่องคิดเลขสูตรสอบ</h2>
+                <p class="text-slate-300 text-sm mt-1">ฝึกกดดูการทำงานทีละ Step และทดลองคำนวณตัวเลขเพื่อความเข้าใจ 100%</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-6">
+                <!-- Simulator 1: CPU Step 1-6 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-lg text-slate-800"><i class="fa-solid fa-microchip text-indigo-600"></i> จำลอง CPU Execution (Step 1–6)</h3>
+                        <span id="cpu-step-badge" class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-xs font-bold">Step 1 / 6</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div>
+                            <div class="text-xs font-bold text-slate-500 uppercase mb-2">Memory (หน่วยความจำ)</div>
+                            <div class="space-y-1 font-mono text-xs">
+                                <div id="mem-300" class="p-1.5 rounded bg-indigo-100 border border-indigo-300 flex justify-between"><span>300:</span><strong>1940</strong></div>
+                                <div id="mem-301" class="p-1.5 rounded bg-white border flex justify-between"><span>301:</span><strong>5941</strong></div>
+                                <div id="mem-302" class="p-1.5 rounded bg-white border flex justify-between"><span>302:</span><strong>2941</strong></div>
+                                <div class="border-t my-1"></div>
+                                <div id="mem-940" class="p-1.5 rounded bg-white border flex justify-between"><span>940:</span><strong>0003</strong></div>
+                                <div id="mem-941" class="p-1.5 rounded bg-white border flex justify-between"><span>941:</span><strong id="mem-941-val">0002</strong></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-slate-500 uppercase mb-2">CPU Registers</div>
+                            <div class="space-y-2 font-mono text-sm">
+                                <div class="p-2 bg-white rounded border flex justify-between items-center">
+                                    <span class="text-xs text-slate-500">PC:</span>
+                                    <strong id="reg-pc" class="text-blue-700">300</strong>
+                                </div>
+                                <div class="p-2 bg-white rounded border flex justify-between items-center">
+                                    <span class="text-xs text-slate-500">AC:</span>
+                                    <strong id="reg-ac" class="text-emerald-700">----</strong>
+                                </div>
+                                <div class="p-2 bg-white rounded border flex justify-between items-center">
+                                    <span class="text-xs text-slate-500">IR:</span>
+                                    <strong id="reg-ir" class="text-indigo-700">1940</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="cpu-step-desc" class="p-3 bg-blue-50 border border-blue-200 rounded-xl text-sm text-blue-900">
+                        <strong>Step 1 (Fetch):</strong> PC ชี้ที่ 300 ทำการดึงคำสั่ง <code>1940</code> มาเก็บไว้ใน IR
+                    </div>
+
+                    <div class="flex justify-between gap-2">
+                        <button onclick="changeCpuStep(-1)" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-sm font-medium transition"><i class="fa-solid fa-chevron-left"></i> ย้อนกลับ</button>
+                        <button onclick="changeCpuStep(1)" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-medium transition">ขั้นตอนถัดไป <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Simulator 2: LFU Cache Elimination -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-lg text-slate-800"><i class="fa-solid fa-layer-group text-amber-600"></i> จำลอง LFU Cache Elimination</h3>
+                        <span id="lfu-step-badge" class="px-3 py-1 bg-amber-100 text-amber-800 rounded-full text-xs font-bold">Step 1 / 4</span>
+                    </div>
+
+                    <div id="lfu-visual-box" class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <div id="lfu-step-desc" class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-900">
+                        <strong>Step 1:</strong> สถานะเริ่มต้นเรียงจากความถี่มากไปน้อย และมีการเรียกใช้ข้อมูล <strong>D</strong>
+                    </div>
+
+                    <div class="flex justify-between gap-2">
+                        <button onclick="changeLfuStep(-1)" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-sm font-medium transition"><i class="fa-solid fa-chevron-left"></i> ย้อนกลับ</button>
+                        <button onclick="changeLfuStep(1)" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-sm font-medium transition">ขั้นตอนถัดไป <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Calculator 1: Hit Ratio & AMAT -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                    <h3 class="font-bold text-lg text-slate-800"><i class="fa-solid fa-calculator text-emerald-600"></i> เครื่องคิดเลข Hit Ratio & AMAT</h3>
+                    <div class="grid grid-cols-2 gap-3 text-sm">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">จำนวนครั้งที่ Hit</label>
+                            <input type="number" id="calc-hit" value="90" oninput="calculateAmat()" class="w-full p-2 border rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">จำนวนครั้งที่ Miss</label>
+                            <input type="number" id="calc-miss" value="10" oninput="calculateAmat()" class="w-full p-2 border rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Hit Time (ns)</label>
+                            <input type="number" id="calc-hittime" value="1" step="0.1" oninput="calculateAmat()" class="w-full p-2 border rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Miss Penalty (ns)</label>
+                            <input type="number" id="calc-penalty" value="100" oninput="calculateAmat()" class="w-full p-2 border rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
+                        </div>
+                    </div>
+                    <div id="amat-result" class="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-sm space-y-1">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Calculator 2: Direct Mapping -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                    <h3 class="font-bold text-lg text-slate-800"><i class="fa-solid fa-table-cells text-purple-600"></i> เครื่องคิดเลข Direct Mapping</h3>
+                    <p class="text-xs text-slate-600">สูตร: <code>Cache Line = (Block Address) mod (Number of Cache Lines)</code></p>
+                    <div class="grid grid-cols-2 gap-3 text-sm">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Block Address</label>
+                            <input type="number" id="calc-block" value="27" oninput="calculateDirectMap()" class="w-full p-2 border rounded-xl focus:ring-2 focus:ring-purple-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Number of Cache Lines</label>
+                            <input type="number" id="calc-lines" value="8" oninput="calculateDirectMap()" class="w-full p-2 border rounded-xl focus:ring-2 focus:ring-purple-500 outline-none">
+                        </div>
+                    </div>
+                    <div id="directmap-result" class="p-4 bg-purple-50 border border-purple-200 rounded-xl text-sm space-y-1">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Simulator 3: Associative Cache Miss (02006) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-2 border-red-200 space-y-4 lg:col-span-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-bold text-lg text-slate-800"><i class="fa-solid fa-magnifying-glass-chart text-red-600"></i> จำลองกลไก Cache Miss (Address 02006)</h3>
+                            <span class="badge-hotspot"><i class="fa-solid fa-star"></i> จุดเน้นสไลด์วงแดง</span>
+                        </div>
+                        <span id="cmiss-step-badge" class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-xs font-bold">Step 1 / 4</span>
+                    </div>
+
+                    <!-- Argument Register Bar -->
+                    <div id="cmiss-arg-box" class="p-3 rounded-xl border-2 border-indigo-400 bg-indigo-50 flex flex-wrap items-center justify-between gap-2 transition-all">
+                        <div class="flex items-center gap-2 text-sm font-bold text-indigo-900">
+                            <i class="fa-solid fa-microchip"></i>
+                            <span>Argument Register (ค่าที่ CPU ต้องการค้นหา):</span>
+                        </div>
+                        <div class="font-mono text-lg font-bold px-4 py-1 bg-white rounded-lg border border-indigo-300 text-red-600 tracking-widest">
+                            0 2 0 0 6 <span class="text-xs text-slate-500 font-sans">(Oct.)</span>
+                        </div>
+                    </div>
+
+                    <!-- Cache vs Main Memory Tables -->
+                    <div class="grid md:grid-cols-2 gap-6 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <!-- Cache Table -->
+                        <div id="cmiss-cache-panel" class="bg-white p-4 rounded-xl border border-slate-300 shadow-sm transition-all">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-bold text-sm text-slate-800"><i class="fa-solid fa-bolt text-amber-500"></i> Cache Memory</span>
+                                <span id="cmiss-cache-status" class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">รอดำเนินการ</span>
+                            </div>
+                            <table class="w-full text-center font-mono text-xs border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-800 text-white">
+                                        <th class="p-2 border border-slate-700">Address (Oct.)</th>
+                                        <th class="p-2 border border-slate-700">Data (Oct.)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cmiss-cache-tbody" class="divide-y divide-slate-200">
+                                    <!-- Rendered by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Main Memory Table -->
+                        <div id="cmiss-mem-panel" class="bg-white p-4 rounded-xl border border-slate-300 shadow-sm transition-all">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-bold text-sm text-slate-800"><i class="fa-solid fa-memory text-blue-600"></i> Main Memory</span>
+                                <span id="cmiss-mem-status" class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">รอดำเนินการ</span>
+                            </div>
+                            <table class="w-full text-center font-mono text-xs border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-800 text-white">
+                                        <th class="p-2 border border-slate-700">Address (Oct.)</th>
+                                        <th class="p-2 border border-slate-700">Data (Oct.)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cmiss-mem-tbody" class="divide-y divide-slate-200">
+                                    <!-- Rendered by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Step Explanation Box -->
+                    <div id="cmiss-step-desc" class="p-3.5 bg-red-50 border border-red-200 rounded-xl text-sm text-slate-800 leading-relaxed">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <button onclick="resetCacheMissSim()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-sm font-medium transition">
+                            <i class="fa-solid fa-rotate-left"></i> รีเซ็ต (Reset)
+                        </button>
+                        <div class="flex gap-2">
+                            <button onclick="changeCacheMissStep(-1)" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-sm font-medium transition">
+                                <i class="fa-solid fa-chevron-left"></i> ก่อนหน้า (Prev)
+                            </button>
+                            <button onclick="changeCacheMissStep(1)" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-medium transition">
+                                ถัดไป (Next) <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulator 4: TLB (Translation Lookaside Buffer) Path Explorer -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-2 border-indigo-200 space-y-4 lg:col-span-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-bold text-lg text-slate-800"><i class="fa-solid fa-route text-indigo-600"></i> จำลองเส้นทางการแปลงที่อยู่ TLB (Translation Lookaside Buffer)</h3>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">สไลด์ 14</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="setTlbMode('hit')" id="btn-tlb-hit" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow transition">1. TLB Hit (เร็วสุด)</button>
+                            <button onclick="setTlbMode('miss')" id="btn-tlb-miss" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">2. TLB Miss</button>
+                            <button onclick="setTlbMode('fault')" id="btn-tlb-fault" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">3. Page Fault</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 overflow-x-auto">
+                        <svg id="tlb-svg" viewBox="0 0 680 270" class="w-full min-w-[560px] h-auto">
+                            <!-- Virtual Address -->
+                            <text x="75" y="20" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Virtual Address</text>
+                            <rect x="20" y="28" width="55" height="28" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                            <text x="47" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e40af">Page #</text>
+                            <rect x="75" y="28" width="55" height="28" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                            <text x="102" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">Offset</text>
+
+                            <!-- Offset Path to Real Address -->
+                            <polyline points="102,56 102,72 340,72 340,205" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="4,3"/>
+                            <polygon points="340,205 336,198 344,198" fill="#d97706"/>
+
+                            <!-- TLB Box -->
+                            <text x="210" y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">Translation Lookaside Buffer (TLB)</text>
+                            <rect id="svg-tlb-box" x="155" y="70" width="110" height="80" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+                            <rect id="svg-tlb-row" x="155" y="102" width="110" height="16" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+                            <text x="210" y="114" text-anchor="middle" font-size="10" font-weight="bold" fill="#065f46">Page # &rarr; Frame #</text>
+
+                            <!-- Path: Page # -> TLB -->
+                            <polyline id="path-to-tlb" points="55,56 55,110 155,110" fill="none" stroke="#10b981" stroke-width="3"/>
+                            <polygon id="arrow-to-tlb" points="155,110 148,106 148,114" fill="#10b981"/>
+
+                            <!-- Path: TLB Hit -> Real Address -->
+                            <polyline id="path-tlb-hit" points="265,110 295,110 295,205" fill="none" stroke="#10b981" stroke-width="3"/>
+                            <polygon id="arrow-tlb-hit" points="295,205 291,198 299,198" fill="#10b981"/>
+                            <text id="label-tlb-hit" x="288" y="103" font-size="11" font-weight="bold" fill="#059669">TLB Hit</text>
+
+                            <!-- Page Table Box -->
+                            <text x="210" y="172" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">Page Table</text>
+                            <rect id="svg-pt-box" x="155" y="180" width="110" height="65" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+                            <rect id="svg-pt-row" x="155" y="205" width="110" height="16" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+                            <text x="210" y="217" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">Frame #</text>
+
+                            <!-- Path: TLB Miss -> Page Table -->
+                            <polyline id="path-tlb-miss" points="42,56 42,213 155,213" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+                            <polygon id="arrow-tlb-miss" points="155,213 148,209 148,217" fill="#cbd5e1"/>
+                            <text id="label-tlb-miss" x="95" y="206" text-anchor="middle" font-size="11" font-weight="bold" fill="#94a3b8">TLB Miss</text>
+
+                            <!-- Path: Page Table -> Real Address -->
+                            <polyline id="path-pt-real" points="265,213 282,213" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+
+                            <!-- Real Address -->
+                            <rect x="282" y="205" width="45" height="28" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                            <text x="304" y="223" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">Frame #</text>
+                            <rect x="327" y="205" width="45" height="28" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                            <text x="349" y="223" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">Offset</text>
+                            <text x="327" y="247" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Real Address</text>
+
+                            <!-- Path: Real Address -> Main Memory -->
+                            <polyline id="path-real-mem" points="372,219 415,219 415,115 445,115" fill="none" stroke="#10b981" stroke-width="3"/>
+                            <polygon id="arrow-real-mem" points="445,115 438,111 438,119" fill="#10b981"/>
+
+                            <!-- Main Memory -->
+                            <text x="480" y="25" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Main Memory</text>
+                            <rect x="445" y="35" width="70" height="185" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+                            <rect id="svg-mm-frame" x="445" y="95" width="70" height="40" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                            <text x="480" y="119" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">Target Data</text>
+
+                            <!-- Secondary Memory -->
+                            <text x="615" y="25" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Secondary Memory</text>
+                            <rect x="580" y="35" width="70" height="185" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+                            <rect id="svg-sm-page" x="580" y="155" width="70" height="40" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+                            <text x="615" y="179" text-anchor="middle" font-size="10" font-weight="bold" fill="#475569">Stored Page</text>
+
+                            <!-- Path: Page Fault (Bottom) -->
+                            <polyline id="path-page-fault" points="28,56 28,260 615,260 615,220" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+                            <polygon id="arrow-page-fault" points="615,220 611,227 619,227" fill="#cbd5e1"/>
+                            <text id="label-page-fault" x="115" y="254" font-size="11" font-weight="bold" fill="#94a3b8">Page Fault (Trap to OS)</text>
+
+                            <!-- Path: Load Page (Secondary -> Main) -->
+                            <polyline id="path-load-page" points="580,175 548,175 548,115 515,115" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+                            <polygon id="arrow-load-page" points="515,115 522,111 522,119" fill="#cbd5e1"/>
+                            <text id="label-load-page" x="548" y="105" text-anchor="middle" font-size="10" font-weight="bold" fill="#94a3b8">Load Page</text>
+                        </svg>
+                    </div>
+
+                    <div id="tlb-desc-box" class="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-sm text-slate-800 leading-relaxed">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Simulator 5: Second Chance Page Replacement (18 Steps) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-2 border-rose-200 space-y-4 lg:col-span-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-bold text-lg text-slate-800"><i class="fa-solid fa-rotate text-rose-600"></i> จำลองการสับเปลี่ยนหน้าแบบ Second Chance (18 ลำดับ)</h3>
+                            <span class="badge-hotspot"><i class="fa-solid fa-star"></i> สไลด์ 13 (Pf = 9)</span>
+                        </div>
+                        <span id="sc-step-badge" class="px-3 py-1 bg-rose-100 text-rose-800 rounded-full text-xs font-bold">ลำดับที่ 1 / 18</span>
+                    </div>
+
+                    <!-- Sequence Strip -->
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div class="text-xs font-bold text-slate-500 mb-2">Page Sequence (ลำดับการเรียกหน้าทั้งหมด 18 ครั้ง):</div>
+                        <div id="sc-seq-strip" class="flex flex-wrap gap-1.5 font-mono text-xs">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Frames & Status Display -->
+                    <div class="grid md:grid-cols-3 gap-4 items-center bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="space-y-1.5">
+                            <div class="text-xs font-bold text-slate-500 text-center">สถานะ 3 เฟรม (บน = เก่าสุด)</div>
+                            <div id="sc-frames-box" class="max-w-[200px] mx-auto space-y-1.5">
+                                <!-- Rendered by JS -->
+                            </div>
+                        </div>
+
+                        <div class="text-center space-y-2">
+                            <div class="inline-block px-4 py-2 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                                <div class="text-xs text-slate-500">Page Fault สะสม</div>
+                                <div id="sc-pf-counter" class="text-2xl font-bold text-rose-600">Pf = 1</div>
+                            </div>
+                            <div id="sc-event-badge" class="block">
+                                <!-- Hit / Miss / 2nd Chance badge -->
+                            </div>
+                        </div>
+
+                        <div id="sc-step-desc" class="p-3.5 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 leading-relaxed">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <button onclick="resetSecondChance()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-sm font-medium transition">
+                            <i class="fa-solid fa-rotate-left"></i> เริ่มใหม่ (Step 1)
+                        </button>
+                        <div class="flex gap-2">
+                            <button onclick="changeSecondChance(-1)" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-sm font-medium transition">
+                                <i class="fa-solid fa-chevron-left"></i> ก่อนหน้า (Prev)
+                            </button>
+                            <button onclick="changeSecondChance(1)" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-sm font-medium transition">
+                                ถัดไป (Next) <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulator 6: Buddy System Memory Allocation (11 Steps) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-2 border-purple-200 space-y-4 lg:col-span-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-bold text-lg text-slate-800"><i class="fa-solid fa-cubes-stacked text-purple-600"></i> จำลองการจัดสรรหน่วยความจำแบบ Buddy System (1 MB)</h3>
+                            <span class="badge-hotspot"><i class="fa-solid fa-star"></i> สไลด์ 16 (แบ่ง 2<sup>n</sup> & รวมคู่แฝด)</span>
+                        </div>
+                        <span id="buddy-step-badge" class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-bold">Step 1 / 11</span>
+                    </div>
+
+                    <!-- Command Pills -->
+                    <div id="buddy-cmd-strip" class="flex flex-wrap gap-1.5 text-xs font-mono">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <!-- Visual 1MB Memory Bar -->
+                    <div class="bg-slate-100 p-4 rounded-xl border border-slate-300 space-y-2">
+                        <div class="flex justify-between text-[11px] font-mono text-slate-500">
+                            <span>0K</span>
+                            <span>256K</span>
+                            <span>512K</span>
+                            <span>768K</span>
+                            <span>1024K (1 MB)</span>
+                        </div>
+                        <div id="buddy-bar-container" class="w-full h-14 flex rounded-xl overflow-hidden border-2 border-slate-700 bg-white shadow-inner">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+
+                    <div id="buddy-step-desc" class="p-3.5 bg-purple-50 border border-purple-200 rounded-xl text-sm text-slate-800 leading-relaxed">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <button onclick="resetBuddySim()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-sm font-medium transition">
+                            <i class="fa-solid fa-rotate-left"></i> รีเซ็ต (1 MB)
+                        </button>
+                        <div class="flex gap-2">
+                            <button onclick="changeBuddyStep(-1)" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-sm font-medium transition">
+                                <i class="fa-solid fa-chevron-left"></i> ก่อนหน้า (Prev)
+                            </button>
+                            <button onclick="changeBuddyStep(1)" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-sm font-medium transition">
+                                ถัดไป (Next) <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 3: แบบฝึกหัดข้อกา (ปรนัย 15 ข้อ) -->
+        <!-- ========================================================= -->
+        <section id="section-mcq" class="hidden space-y-6">
+            <div class="bg-indigo-900 text-white p-6 rounded-2xl shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold flex items-center gap-2"><i class="fa-solid fa-list-check text-emerald-400"></i> แนวข้อสอบปรนัย (ข้อกา) 18 ข้อ</h2>
+                    <p class="text-indigo-200 text-sm mt-1">คัดเน้นๆ จากจุดที่อาจารย์วงกลมและชี้ลูกศรครบทุกบท เลือกคำตอบแล้วกดตรวจคะแนนได้เลย</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="gradeAllMcq()" class="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl shadow transition">ตรวจคำตอบทั้งหมด</button>
+                    <button onclick="resetMcq()" class="px-4 py-2.5 bg-slate-700 hover:bg-slate-600 text-white text-sm rounded-xl transition">ทำใหม่</button>
+                </div>
+            </div>
+
+            <div id="mcq-score-banner" class="hidden p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-center space-y-1">
+                <div class="text-lg font-bold text-emerald-900">คะแนนสอบของคุณ: <span id="mcq-score-val" class="text-3xl text-emerald-600">0</span> / 18 คะแนน</div>
+                <p id="mcq-score-msg" class="text-sm text-emerald-800"></p>
+            </div>
+
+            <div id="mcq-container" class="space-y-4">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 4: แบบฝึกหัดข้อเขียน (อัตนัย 10 ข้อ) -->
+        <!-- ========================================================= -->
+        <section id="section-essay" class="hidden space-y-6">
+            <div class="bg-rose-900 text-white p-6 rounded-2xl shadow-md">
+                <h2 class="text-2xl font-bold flex items-center gap-2"><i class="fa-solid fa-pen-to-square text-amber-300"></i> แนวข้อสอบอัตนัย (ข้อเขียน) 11 ข้อ</h2>
+                <p class="text-rose-200 text-sm mt-1">ฝึกเขียนตอบด้วยตัวเองในช่องว่าง แล้วกดปุ่ม <strong>"ดูเฉลยและวิธีอธิบายละเอียด"</strong> เพื่อเช็กจุดสำคัญที่ต้องเขียนให้ได้คะแนนเต็ม</p>
+            </div>
+
+            <div id="essay-container" class="space-y-5">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-center py-4 text-xs mt-10">
+        สรุปเนื้อหาและแนวข้อสอบ Computer Architecture & Operating Systems (ครบทั้ง 33 สไลด์)
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // ==========================================
+        // 1. ระบบเปลี่ยนแท็บหลัก และติดตามความคืบหน้าการอ่าน
+        // ==========================================
+        const visitedChapters = new Set([1]);
+
+        function switchMainTab(tabName) {
+            const sections = ['lessons', 'simulators', 'mcq', 'essay'];
+            sections.forEach(sec => {
+                document.getElementById(`section-${sec}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${sec}`);
+                btn.classList.remove('border-indigo-500', 'text-white');
+                btn.classList.add('border-transparent', 'text-slate-400');
+            });
+
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.remove('border-transparent', 'text-slate-400');
+            activeBtn.classList.add('border-indigo-500', 'text-white');
+        }
+
+        function selectChapter(chapNum) {
+            const targetChapter = document.getElementById(`chapter-${chapNum}`);
+            if (!targetChapter) return;
+
+            document.querySelectorAll('.chapter-content').forEach(el => el.classList.add('hidden'));
+            targetChapter.classList.remove('hidden');
+
+            document.querySelectorAll('.chap-btn').forEach(btn => {
+                if (parseInt(btn.dataset.chap) === chapNum) {
+                    btn.classList.remove('bg-slate-100', 'text-slate-700');
+                    btn.classList.add('bg-indigo-600', 'text-white');
+                } else {
+                    btn.classList.remove('bg-indigo-600', 'text-white');
+                    btn.classList.add('bg-slate-100', 'text-slate-700');
+                }
+            });
+
+            visitedChapters.add(chapNum);
+            const percent = Math.round((visitedChapters.size / 6) * 100);
+            document.getElementById('read-progress-bar').style.width = `${percent}%`;
+            document.getElementById('read-progress-text').textContent = `${visitedChapters.size}/6 บท`;
+        }
+
+        function toggleHotspotOnly() {
+            const isChecked = document.getElementById('filter-hotspot').checked;
+            document.querySelectorAll('.lesson-card').forEach(card => {
+                if (isChecked && !card.classList.contains('exam-hotspot')) {
+                    card.classList.add('hidden');
+                } else {
+                    card.classList.remove('hidden');
+                }
+            });
+        }
+
+        // ==========================================
+        // 2. ห้องจำลอง & เครื่องคิดเลข
+        // ==========================================
+        // 2.1 CPU Step 1-6
+        let currentCpuStep = 1;
+        const cpuStepsData = [
+            { step: 1, pc: "300", ac: "----", ir: "1940", mem941: "0002", activeMem: "mem-300", desc: "<strong>Step 1 (Fetch):</strong> PC ชี้ที่ 300 ทำการดึงคำสั่ง <code>1940</code> มาเก็บไว้ใน IR" },
+            { step: 2, pc: "300", ac: "0003", ir: "1940", mem941: "0002", activeMem: "mem-940", desc: "<strong>Step 2 (Execute):</strong> Opcode <code>1</code> (Load) ดึงข้อมูลจาก Address <code>940</code> (ค่า <code>0003</code>) มาใส่ AC" },
+            { step: 3, pc: "301", ac: "0003", ir: "5941", mem941: "0002", activeMem: "mem-301", desc: "<strong>Step 3 (Fetch - จุดลูกศรชี้):</strong> PC เพิ่มเป็น 301 ดึงคำสั่ง <code>5941</code> มาเก็บไว้ใน IR (AC ยังเป็น 0003)" },
+            { step: 4, pc: "301", ac: "0005", ir: "5941", mem941: "0002", activeMem: "mem-941", desc: "<strong>Step 4 (Execute):</strong> Opcode <code>5</code> (Add) นำค่าจาก Address <code>941</code> (ค่า <code>0002</code>) บวกกับ AC (3 + 2 = 5)" },
+            { step: 5, pc: "302", ac: "0005", ir: "2941", mem941: "0002", activeMem: "mem-302", desc: "<strong>Step 5 (Fetch):</strong> PC เพิ่มเป็น 302 ดึงคำสั่ง <code>2941</code> มาเก็บไว้ใน IR" },
+            { step: 6, pc: "302", ac: "0005", ir: "2941", mem941: "0005", activeMem: "mem-941", desc: "<strong>Step 6 (Execute):</strong> Opcode <code>2</code> (Store) นำค่าใน AC (<code>0005</code>) เขียนทับลง Memory Address <code>941</code>" }
+        ];
+
+        function changeCpuStep(delta) {
+            currentCpuStep += delta;
+            if (currentCpuStep < 1) currentCpuStep = 1;
+            if (currentCpuStep > 6) currentCpuStep = 6;
+            const data = cpuStepsData[currentCpuStep - 1];
+
+            document.getElementById('cpu-step-badge').textContent = `Step ${data.step} / 6`;
+            document.getElementById('reg-pc').textContent = data.pc;
+            document.getElementById('reg-ac').textContent = data.ac;
+            document.getElementById('reg-ir').textContent = data.ir;
+            document.getElementById('mem-941-val').textContent = data.mem941;
+            document.getElementById('cpu-step-desc').innerHTML = data.desc;
+
+            ['mem-300', 'mem-301', 'mem-302', 'mem-940', 'mem-941'].forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.remove('bg-indigo-100', 'border-indigo-300');
+                el.classList.add('bg-white');
+            });
+            const activeEl = document.getElementById(data.activeMem);
+            activeEl.classList.remove('bg-white');
+            activeEl.classList.add('bg-indigo-100', 'border-indigo-300');
+        }
+
+        // 2.2 LFU Cache Elimination Simulator
+        let currentLfuStep = 1;
+        const lfuStepsData = [
+            {
+                step: 1,
+                items: [{k:'A', c:32}, {k:'B', c:30}, {k:'C', c:26}, {k:'D', c:26, hi:true}, {k:'E', c:25}],
+                desc: "<strong>Step 1 (เรียกใช้ D):</strong> แคชเรียงจากความถี่มากไปน้อย (Front &rarr; Rear) เมื่อเรียกใช้ <strong>D</strong> ตัวนับของ D จะเพิ่มจาก 26 เป็น 27"
+            },
+            {
+                step: 2,
+                items: [{k:'A', c:32}, {k:'B', c:30, hi:true}, {k:'D', c:27}, {k:'C', c:26}, {k:'E', c:25}],
+                desc: "<strong>Step 2 (จัดเรียง & เรียก B - จุดลูกศรชี้):</strong> D(27) เลื่อนขึ้นหน้า C(26) จากนั้นมีการเรียกใช้ <strong>B</strong> ตัวนับของ B เพิ่มจาก 30 เป็น 31"
+            },
+            {
+                step: 3,
+                items: [{k:'A', c:32}, {k:'B', c:31}, {k:'D', c:27}, {k:'C', c:26}, {k:'E', c:25, out:true}],
+                desc: "<strong>Step 3 (เรียกใช้ F - เกิด Cache Miss):</strong> ไม่มี F ในแคชและแคชเต็ม จึงเตรียมคัดข้อมูลท้ายสุด (Rear) ที่ความถี่ต่ำสุดคือ <strong>E(25)</strong> ออก"
+            },
+            {
+                step: 4,
+                items: [{k:'A', c:32}, {k:'B', c:31}, {k:'D', c:27}, {k:'C', c:26}, {k:'F', c:1, hi:true}],
+                desc: "<strong>Step 4 (Eliminate E & แทนที่ด้วย F):</strong> ลบ E(25) ออกจากแคช และนำ <strong>F(1)</strong> มาวางที่ตำแหน่ง Rear แทน"
+            }
+        ];
+
+        function renderLfuStep() {
+            const data = lfuStepsData[currentLfuStep - 1];
+            document.getElementById('lfu-step-badge').textContent = `Step ${data.step} / 4`;
+            document.getElementById('lfu-step-desc').innerHTML = data.desc;
+            const box = document.getElementById('lfu-visual-box');
+            box.innerHTML = data.items.map((item, idx) => {
+                const label = idx === 0 ? '<span class="text-[10px] font-bold text-indigo-600">Front</span>' : (idx === 4 ? '<span class="text-[10px] font-bold text-rose-600">Rear</span>' : '');
+                const bg = item.out ? 'bg-red-100 border-red-400 text-red-800' : (item.hi ? 'bg-amber-100 border-amber-400 text-amber-900' : 'bg-white border-slate-200');
+                return `
+                    <div class="flex items-center justify-between p-2 rounded-lg border ${bg} text-xs font-mono">
+                        <div class="flex items-center gap-2">
+                            <span class="w-10">${label}</span>
+                            <strong class="text-sm">Block ${item.k}</strong>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full bg-slate-800 text-white font-bold">ความถี่: ${item.c}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function changeLfuStep(delta) {
+            currentLfuStep += delta;
+            if (currentLfuStep < 1) currentLfuStep = 1;
+            if (currentLfuStep > 4) currentLfuStep = 4;
+            renderLfuStep();
+        }
+
+        // 2.3 Calculators
+        function calculateAmat() {
+            const hit = parseFloat(document.getElementById('calc-hit').value) || 0;
+            const miss = parseFloat(document.getElementById('calc-miss').value) || 0;
+            const hitTime = parseFloat(document.getElementById('calc-hittime').value) || 0;
+            const penalty = parseFloat(document.getElementById('calc-penalty').value) || 0;
+
+            const total = hit + miss;
+            const hitRatio = total > 0 ? (hit / total) : 0;
+            const missRatio = 1 - hitRatio;
+            const amat = hitTime + (missRatio * penalty);
+            const isAcceptable = hitRatio >= 0.9 ? '<span class="text-emerald-700 font-bold">ผ่านเกณฑ์ (&ge; 0.9)</span>' : '<span class="text-red-600 font-bold">ต่ำกว่าเกณฑ์ (&lt; 0.9)</span>';
+
+            document.getElementById('amat-result').innerHTML = `
+                <div><strong>Hit Ratio:</strong> ${hitRatio.toFixed(4)} (${(hitRatio * 100).toFixed(2)}%) — ${isAcceptable}</div>
+                <div><strong>Miss Ratio:</strong> ${missRatio.toFixed(4)} (${(missRatio * 100).toFixed(2)}%)</div>
+                <div class="text-base text-emerald-900 font-bold pt-1 border-t border-emerald-200">AMAT = ${hitTime} + (${missRatio.toFixed(2)} × ${penalty}) = ${amat.toFixed(2)} ns</div>
+            `;
+        }
+
+        function calculateDirectMap() {
+            const block = parseInt(document.getElementById('calc-block').value) || 0;
+            const lines = parseInt(document.getElementById('calc-lines').value) || 1;
+            const cacheLine = ((block % lines) + lines) % lines;
+            document.getElementById('directmap-result').innerHTML = `
+                <div>วิธีทำ: <code>${block} mod ${lines}</code></div>
+                <div class="text-base text-purple-900 font-bold">ผลลัพธ์: ข้อมูลจะถูกแมปไปลงที่ Cache Line หมายเลข ${cacheLine}</div>
+            `;
+        }
+
+        // 2.4 Associative Cache Miss (02006) Simulator
+        let currentCacheMissStep = 1;
+        const baseCacheRows = [
+            { addr: "0 1 0 0 0", data: "2 1 5 0" },
+            { addr: "0 1 0 0 1", data: "2 3 0 2" },
+            { addr: "0 1 0 0 2", data: "3 4 5 6" },
+            { addr: "0 1 0 0 3", data: "3 4 5 0" },
+            { addr: "0 1 0 0 4", data: "7 0 7 0" }
+        ];
+        const baseMemRows = [
+            { addr: "0 2 0 0 6", data: "1 4 7 0", target: true },
+            { addr: "0 2 0 0 7", data: "2 3 3 5", target: false },
+            { addr: "0 2 0 1 0", data: "6 2 5 4", target: false },
+            { addr: "0 2 0 1 1", data: "", target: false },
+            { addr: "0 2 0 1 2", data: "", target: false },
+            { addr: "0 2 0 1 3", data: "", target: false }
+        ];
+
+        function renderCacheMissSim() {
+            const step = currentCacheMissStep;
+            document.getElementById('cmiss-step-badge').textContent = `Step ${step} / 4`;
+
+            const argBox = document.getElementById('cmiss-arg-box');
+            const cachePanel = document.getElementById('cmiss-cache-panel');
+            const memPanel = document.getElementById('cmiss-mem-panel');
+            const cacheStatus = document.getElementById('cmiss-cache-status');
+            const memStatus = document.getElementById('cmiss-mem-status');
+            const descBox = document.getElementById('cmiss-step-desc');
+
+            // Reset panel borders
+            argBox.className = "p-3 rounded-xl border bg-slate-50 border-slate-200 flex flex-wrap items-center justify-between gap-2 transition-all";
+            cachePanel.className = "bg-white p-4 rounded-xl border border-slate-300 shadow-sm transition-all";
+            memPanel.className = "bg-white p-4 rounded-xl border border-slate-300 shadow-sm transition-all";
+            cacheStatus.className = "text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600";
+            memStatus.className = "text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600";
+            cacheStatus.textContent = "รอดำเนินการ";
+            memStatus.textContent = "รอดำเนินการ";
+
+            // Render Cache Table
+            let cacheHtml = baseCacheRows.map(r => {
+                const rowHighlight = step === 2 ? "bg-amber-50 text-amber-900" : "";
+                return `<tr class="${rowHighlight}"><td class="p-2 border border-slate-200">${r.addr}</td><td class="p-2 border border-slate-200">${r.data}</td></tr>`;
+            }).join('');
+
+            if (step === 4) {
+                cacheHtml += `<tr class="bg-emerald-100 font-bold"><td class="p-2 border border-emerald-400 text-red-600">0 2 0 0 6</td><td class="p-2 border border-emerald-400 text-purple-700">1 4 7 0</td></tr>`;
+            } else {
+                cacheHtml += `<tr class="text-slate-400 italic"><td class="p-2 border border-slate-200 border-dashed">[ ช่องว่าง ]</td><td class="p-2 border border-slate-200 border-dashed">[ ว่าง ]</td></tr>`;
+            }
+            document.getElementById('cmiss-cache-tbody').innerHTML = cacheHtml;
+
+            // Render Main Memory Table
+            const memHtml = baseMemRows.map(r => {
+                if (r.target) {
+                    const isFound = step === 3 || step === 4;
+                    const rowClass = isFound ? "bg-blue-100 font-bold ring-2 ring-blue-500" : "";
+                    return `<tr class="${rowClass}"><td class="p-2 border border-slate-200 text-red-600 font-bold">${r.addr}</td><td class="p-2 border border-slate-200 text-purple-700 font-bold">${r.data}</td></tr>`;
+                }
+                return `<tr><td class="p-2 border border-slate-200">${r.addr}</td><td class="p-2 border border-slate-200">${r.data || "&nbsp;"}</td></tr>`;
+            }).join('');
+            document.getElementById('cmiss-mem-tbody').innerHTML = memHtml;
+
+            // Step-specific highlights & descriptions
+            if (step === 1) {
+                argBox.className = "p-3 rounded-xl border-2 border-indigo-500 bg-indigo-50 flex flex-wrap items-center justify-between gap-2 transition-all shadow-sm";
+                descBox.innerHTML = `<strong>Step 1 (รับคำขอจาก CPU):</strong> CPU ส่งที่อยู่หน่วยความจำฐานแปด <code>02006</code> เข้ามาเก็บไว้ใน <strong>Argument Register</strong> เพื่อเตรียมค้นหาข้อมูล`;
+            } else if (step === 2) {
+                cachePanel.className = "bg-white p-4 rounded-xl border-2 border-red-500 shadow-md transition-all";
+                cacheStatus.className = "text-xs font-bold px-2.5 py-0.5 rounded bg-red-600 text-white";
+                cacheStatus.textContent = "Cache Miss!";
+                descBox.innerHTML = `<strong>Step 2 (ค้นหาใน Cache &rarr; เกิด Cache Miss!):</strong> นำค่า <code>02006</code> ไปเปรียบเทียบกับ Address ทั้งหมดในตาราง Cache (<code>01000</code> – <code>01004</code>) ปรากฏว่า<strong>ไม่พบข้อมูลที่ตรงกัน</strong> จึงเกิดเหตุการณ์ <strong>Cache Miss</strong>`;
+            } else if (step === 3) {
+                memPanel.className = "bg-white p-4 rounded-xl border-2 border-blue-500 shadow-md transition-all";
+                memStatus.className = "text-xs font-bold px-2.5 py-0.5 rounded bg-blue-600 text-white";
+                memStatus.textContent = "พบข้อมูล (1470)";
+                descBox.innerHTML = `<strong>Step 3 (ค้นหาใน Main Memory):</strong> เมื่อพลาดจาก Cache ระบบจึงไปค้นหา Address <code>02006</code> ในตาราง <strong>Main Memory</strong> และพบข้อมูลที่เก็บอยู่คือ <strong><code>1470</code></strong>`;
+            } else if (step === 4) {
+                cachePanel.className = "bg-white p-4 rounded-xl border-2 border-emerald-500 shadow-md transition-all";
+                cacheStatus.className = "text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-600 text-white";
+                cacheStatus.textContent = "อัปเดตลง Cache สำเร็จ";
+                descBox.innerHTML = `<strong>Step 4 (คัดลอกบันทึกลง Cache):</strong> ระบบคัดลอกคู่ของ Address <strong class="text-red-600">02006</strong> และ Data <strong class="text-purple-700">1470</strong> มาบันทึกเพิ่มลงในช่องว่างของ <strong>Cache</strong> เพื่อให้ CPU นำไปใช้งานได้ทันที และรองรับการเกิด <strong>Cache Hit</strong> ในการเรียกใช้ครั้งถัดไป`;
+            }
+        }
+
+        function changeCacheMissStep(delta) {
+            currentCacheMissStep += delta;
+            if (currentCacheMissStep < 1) currentCacheMissStep = 1;
+            if (currentCacheMissStep > 4) currentCacheMissStep = 4;
+            renderCacheMissSim();
+        }
+
+        function resetCacheMissSim() {
+            currentCacheMissStep = 1;
+            renderCacheMissSim();
+        }
+
+        // 2.5 TLB Path Explorer
+        function setTlbMode(mode) {
+            const buttons = { hit: 'btn-tlb-hit', miss: 'btn-tlb-miss', fault: 'btn-tlb-fault' };
+            Object.entries(buttons).forEach(([k, id]) => {
+                const btn = document.getElementById(id);
+                if (k === mode) {
+                    btn.className = `px-3.5 py-1.5 rounded-xl text-xs font-bold text-white shadow transition ${k === 'hit' ? 'bg-emerald-600' : (k === 'miss' ? 'bg-amber-600' : 'bg-rose-600')}`;
+                } else {
+                    btn.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+                }
+            });
+
+            // Reset SVG path colors
+            const dim = "#cbd5e1";
+            ['path-to-tlb', 'path-tlb-hit', 'path-tlb-miss', 'path-pt-real', 'path-real-mem', 'path-page-fault', 'path-load-page'].forEach(id => {
+                document.getElementById(id).setAttribute('stroke', dim);
+                document.getElementById(id).setAttribute('stroke-width', '2');
+            });
+            ['arrow-to-tlb', 'arrow-tlb-hit', 'arrow-tlb-miss', 'arrow-real-mem', 'arrow-page-fault', 'arrow-load-page'].forEach(id => {
+                document.getElementById(id).setAttribute('fill', dim);
+            });
+            ['label-tlb-hit', 'label-tlb-miss', 'label-page-fault', 'label-load-page'].forEach(id => {
+                document.getElementById(id).setAttribute('fill', '#94a3b8');
+            });
+
+            const descBox = document.getElementById('tlb-desc-box');
+            if (mode === 'hit') {
+                ['path-to-tlb', 'path-tlb-hit', 'path-real-mem'].forEach(id => {
+                    document.getElementById(id).setAttribute('stroke', '#10b981');
+                    document.getElementById(id).setAttribute('stroke-width', '3.5');
+                });
+                ['arrow-to-tlb', 'arrow-tlb-hit', 'arrow-real-mem'].forEach(id => document.getElementById(id).setAttribute('fill', '#10b981'));
+                document.getElementById('label-tlb-hit').setAttribute('fill', '#059669');
+                descBox.className = "p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-sm text-slate-800 leading-relaxed";
+                descBox.innerHTML = `<strong>1. กรณี TLB Hit (เร็วที่สุด):</strong> CPU ส่ง <code>Page #</code> เข้าไปค้นหาใน <strong>TLB</strong> พร้อมกันทุกช่องและพบข้อมูลทันที! ระบบดึง <code>Frame #</code> ออกมารวมกับ <code>Offset</code> กลายเป็น <strong>Real Address</strong> แล้ววิ่งตรงเข้าอ่านข้อมูลใน <strong>Main Memory</strong> โดยไม่ต้องเสียเวลาเปิด Page Table`;
+            } else if (mode === 'miss') {
+                ['path-to-tlb', 'path-tlb-miss', 'path-pt-real', 'path-real-mem'].forEach(id => {
+                    document.getElementById(id).setAttribute('stroke', '#d97706');
+                    document.getElementById(id).setAttribute('stroke-width', '3.5');
+                });
+                ['arrow-to-tlb', 'arrow-tlb-miss', 'arrow-real-mem'].forEach(id => document.getElementById(id).setAttribute('fill', '#d97706'));
+                document.getElementById('label-tlb-miss').setAttribute('fill', '#b45309');
+                descBox.className = "p-4 bg-amber-50 border border-amber-200 rounded-xl text-sm text-slate-800 leading-relaxed";
+                descBox.innerHTML = `<strong>2. กรณี TLB Miss (ปานกลาง):</strong> ค้นหา <code>Page #</code> ใน TLB ไม่พบ ระบบจึงวิ่งลงไปเปิดค้นหาใน <strong>Page Table</strong> แทน เมื่อพบหมายเลขเฟรม (<code>Frame #</code>) ก็นำไปรวมกับ <code>Offset</code> เป็น <strong>Real Address</strong> เพื่อเข้าไปอ่านข้อมูลใน <strong>Main Memory</strong> (และนำข้อมูลแถวนี้ไปอัปเดตเก็บใน TLB ด้วย)`;
+            } else {
+                ['path-to-tlb', 'path-tlb-miss', 'path-page-fault', 'path-load-page'].forEach(id => {
+                    document.getElementById(id).setAttribute('stroke', '#e11d48');
+                    document.getElementById(id).setAttribute('stroke-width', '3.5');
+                });
+                ['arrow-to-tlb', 'arrow-tlb-miss', 'arrow-page-fault', 'arrow-load-page'].forEach(id => document.getElementById(id).setAttribute('fill', '#e11d48'));
+                document.getElementById('label-page-fault').setAttribute('fill', '#be123c');
+                document.getElementById('label-load-page').setAttribute('fill', '#be123c');
+                descBox.className = "p-4 bg-rose-50 border border-rose-200 rounded-xl text-sm text-slate-800 leading-relaxed";
+                descBox.innerHTML = `<strong>3. กรณี Page Fault (ช้าที่สุด):</strong> เมื่อค้นใน TLB และ Page Table แล้วพบว่าหน้าข้อมูลนี้ยังไม่ได้ถูกโหลดเข้ามาใน RAM ระบบปฏิบัติการจะเกิดสัญญาณขัดจังหวะ <strong>Page Fault</strong> เพื่อไปดึงหน้านั้นจาก <strong>Secondary Memory</strong> โหลดขึ้นมาใส่ในเฟรมว่างของ <strong>Main Memory</strong> (<code>Load Page</code>) ก่อนจึงจะอ่านข้อมูลได้`;
+            }
+        }
+
+        // 2.6 Second Chance Page Replacement (18 Steps)
+        let currentScStep = 0;
+        const scStepsData = [
+            { req: 0, frames: ['0(0)', 'ว่าง', 'ว่าง'], pf: 1, type: 'miss', desc: "ลำดับ 1 เรียกหน้า <strong>0</strong>: เฟรมยังว่างอยู่ นำ <code>0(0)</code> ใส่ช่องที่ 1 (เกิด Page Fault ครั้งที่ 1)" },
+            { req: 4, frames: ['0(0)', '4(0)', 'ว่าง'], pf: 2, type: 'miss', desc: "ลำดับ 2 เรียกหน้า <strong>4</strong>: เฟรมยังว่างอยู่ นำ <code>4(0)</code> ใส่ช่องที่ 2 (เกิด Page Fault ครั้งที่ 2)" },
+            { req: 1, frames: ['0(0)', '4(0)', '1(0)'], pf: 3, type: 'miss', desc: "ลำดับ 3 เรียกหน้า <strong>1</strong>: เฟรมยังว่างอยู่ นำ <code>1(0)</code> ใส่ช่องที่ 3 ตอนนี้เฟรมเต็มทั้ง 3 ช่อง (Pf = 3)" },
+            { req: 4, frames: ['0(0)', '4(1)', '1(0)'], pf: 3, type: '2nd', desc: "ลำดับ 4 เรียกหน้า <strong>4</strong>: มีอยู่แล้ว (Hit!) เปลี่ยนบิตอ้างอิงของ 4 เป็น <code>1</code> ได้ <strong>2nd chance!</strong>" },
+            { req: 2, frames: ['2(0)', '4(1)', '1(0)'], pf: 4, type: 'miss', desc: "ลำดับ 5 เรียกหน้า <strong>2</strong>: ไม่พบ! ตรวจตัวเก่าสุดคือ <code>0(0)</code> บิตเป็น 0 จึงเตะ 0 ออกแล้วใส่ <code>2(0)</code> แทน (Pf = 4)" },
+            { req: 4, frames: ['2(0)', '4(1)', '1(0)'], pf: 4, type: 'hit', desc: "ลำดับ 6 เรียกหน้า <strong>4</strong>: มีอยู่แล้ว (Hit!) บิตของ 4 เป็น 1 อยู่แล้วจึงคงเดิม (Pf ยังเป็น 4)" },
+            { req: 3, frames: ['2(0)', '4(0)', '3(0)'], pf: 5, type: '2nd_miss', desc: "ลำดับ 7 เรียกหน้า <strong>3</strong>: ไม่พบ! ตรวจตัวถัดมาคือ <code>4(1)</code> มีบิตเป็น 1 จึงให้ <strong>2nd chance!</strong> ลดเหลือ <code>4(0)</code> แล้วข้ามไปเตะ <code>1(0)</code> ออก ใส่ <code>3(0)</code> แทน (Pf = 5)" },
+            { req: 4, frames: ['2(0)', '4(1)', '3(0)'], pf: 5, type: '2nd', desc: "ลำดับ 8 เรียกหน้า <strong>4</strong>: มีอยู่แล้ว (Hit!) ได้ <strong>2nd chance!</strong> เปลี่ยนบิตจาก 0 กลับเป็น <code>4(1)</code>" },
+            { req: 2, frames: ['2(1)', '4(1)', '3(0)'], pf: 5, type: '2nd', desc: "ลำดับ 9 เรียกหน้า <strong>2</strong>: มีอยู่แล้ว (Hit!) ได้ <strong>2nd chance!</strong> เปลี่ยนบิตเป็น <code>2(1)</code>" },
+            { req: 4, frames: ['2(1)', '4(1)', '3(0)'], pf: 5, type: 'hit', desc: "ลำดับ 10 เรียกหน้า <strong>4</strong>: มีอยู่แล้ว (Hit!) บิตเป็น 1 อยู่แล้วจึงคงเดิม" },
+            { req: 0, frames: ['2(0)', '4(0)', '0(0)'], pf: 6, type: '2nd_miss', desc: "ลำดับ 11 เรียกหน้า <strong>0</strong>: ไม่พบ! วนตรวจ <code>2(1)&rarr;2(0)</code> และ <code>4(1)&rarr;4(0)</code> (ให้โอกาสทั้งคู่) แล้วเตะ <code>3(0)</code> ออก ใส่ <code>0(0)</code> แทน (Pf = 6)" },
+            { req: 4, frames: ['2(0)', '4(1)', '0(0)'], pf: 6, type: '2nd', desc: "ลำดับ 12 เรียกหน้า <strong>4</strong>: มีอยู่แล้ว (Hit!) ได้ <strong>2nd chance!</strong> เปลี่ยนบิตเป็น <code>4(1)</code>" },
+            { req: 1, frames: ['1(0)', '4(1)', '0(0)'], pf: 7, type: 'miss', desc: "ลำดับ 13 เรียกหน้า <strong>1</strong>: ไม่พบ! ตรวจช่องแรก <code>2(0)</code> บิตเป็น 0 จึงเตะ 2 ออก ใส่ <code>1(0)</code> แทน (Pf = 7)" },
+            { req: 4, frames: ['1(0)', '4(1)', '0(0)'], pf: 7, type: 'hit', desc: "ลำดับ 14 เรียกหน้า <strong>4</strong>: มีอยู่แล้ว (Hit!) บิตเป็น 1 อยู่แล้วจึงคงเดิม" },
+            { req: 2, frames: ['1(0)', '4(0)', '2(0)'], pf: 8, type: '2nd_miss', desc: "ลำดับ 15 เรียกหน้า <strong>2</strong>: ไม่พบ! ตรวจ <code>4(1)&rarr;4(0)</code> (ให้โอกาส) แล้วเตะ <code>0(0)</code> ออก ใส่ <code>2(0)</code> แทน (Pf = 8)" },
+            { req: 4, frames: ['1(0)', '4(1)', '2(0)'], pf: 8, type: '2nd', desc: "ลำดับ 16 เรียกหน้า <strong>4</strong>: มีอยู่แล้ว (Hit!) ได้ <strong>2nd chance!</strong> เปลี่ยนบิตเป็น <code>4(1)</code>" },
+            { req: 3, frames: ['3(0)', '4(1)', '2(0)'], pf: 9, type: 'miss', desc: "ลำดับ 17 เรียกหน้า <strong>3</strong>: ไม่พบ! ตรวจช่องแรก <code>1(0)</code> บิตเป็น 0 จึงเตะ 1 ออก ใส่ <code>3(0)</code> แทน (Pf = 9)" },
+            { req: 4, frames: ['3(0)', '4(1)', '2(0)'], pf: 9, type: 'hit', desc: "ลำดับ 18 เรียกหน้า <strong>4</strong>: มีอยู่แล้ว (Hit!) จบการทำงานทั้งหมดด้วย <strong>Page Fault รวม 9 ครั้ง (Pf = 9)</strong>" }
+        ];
+
+        function renderSecondChance() {
+            const data = scStepsData[currentScStep];
+            document.getElementById('sc-step-badge').textContent = `ลำดับที่ ${currentScStep + 1} / 18`;
+            document.getElementById('sc-pf-counter').textContent = `Pf = ${data.pf}`;
+            document.getElementById('sc-step-desc').innerHTML = data.desc;
+
+            // Sequence Strip
+            document.getElementById('sc-seq-strip').innerHTML = scStepsData.map((s, idx) => {
+                const active = idx === currentScStep ? 'bg-rose-600 text-white font-bold scale-110 shadow' : (idx < currentScStep ? 'bg-slate-200 text-slate-600' : 'bg-white border border-slate-300 text-slate-800');
+                return `<button onclick="currentScStep=${idx};renderSecondChance();" class="w-7 h-7 rounded-lg flex items-center justify-center transition ${active}">${s.req}</button>`;
+            }).join('');
+
+            // Frames Box
+            document.getElementById('sc-frames-box').innerHTML = data.frames.map(f => {
+                if (f === 'ว่าง') return `<div class="p-2.5 rounded-xl border-2 border-dashed border-slate-300 text-center font-mono text-xs text-slate-400 bg-white">ว่าง</div>`;
+                const hasOne = f.includes('(1)');
+                const style = hasOne ? 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold' : 'border-rose-400 bg-white text-slate-800 font-bold';
+                return `<div class="p-2.5 rounded-xl border-2 text-center font-mono text-sm ${style}">${f}</div>`;
+            }).join('');
+
+            // Event Badge
+            const badgeBox = document.getElementById('sc-event-badge');
+            if (data.type === '2nd') {
+                badgeBox.innerHTML = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">2nd chance! (บิตเปลี่ยนเป็น 1)</span>`;
+            } else if (data.type === '2nd_miss') {
+                badgeBox.innerHTML = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">2nd chance! + Page Fault</span>`;
+            } else if (data.type === 'hit') {
+                badgeBox.innerHTML = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-300">Page Hit (ไม่เกิด Pf)</span>`;
+            } else {
+                badgeBox.innerHTML = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300">Page Fault!</span>`;
+            }
+        }
+
+        function changeSecondChance(delta) {
+            currentScStep += delta;
+            if (currentScStep < 0) currentScStep = 0;
+            if (currentScStep >= scStepsData.length) currentScStep = scStepsData.length - 1;
+            renderSecondChance();
+        }
+
+        function resetSecondChance() {
+            currentScStep = 0;
+            renderSecondChance();
+        }
+
+        // 2.7 Buddy System Simulator (11 Steps)
+        let currentBuddyStep = 0;
+        const buddyStepsData = [
+            { cmd: "1MB block", blocks: [{ label: "1 MB (ว่าง)", size: 1024, used: false }], desc: "<strong>เริ่มต้น (1MB block):</strong> มีพื้นที่หน่วยความจำว่างก้อนใหญ่ขนาด 1 MB (1024K) ก้อนเดียว" },
+            { cmd: "request 100K", blocks: [{ label: "A=128K", size: 128, used: true, hi: true }, { label: "128K", size: 128, used: false }, { label: "256K", size: 256, used: false }, { label: "512K", size: 512, used: false }], desc: "<strong>request 100K (งาน A):</strong> ปัดขึ้นเป็นขนาด 2<sup>n</sup> คือ <strong>128K</strong> จึงแบ่งครึ่ง 1MB &rarr; 512K &rarr; 256K &rarr; 128K และจัดสรรให้ <strong>A=128K</strong>" },
+            { cmd: "request 240K", blocks: [{ label: "A=128K", size: 128, used: true }, { label: "128K", size: 128, used: false }, { label: "B=256K", size: 256, used: true, hi: true }, { label: "512K", size: 512, used: false }], desc: "<strong>request 240K (งาน B):</strong> ปัดขึ้นเป็น <strong>256K</strong> ซึ่งมีช่องว่างขนาด 256K อยู่พอดี จึงจัดสรรให้ <strong>B=256K</strong>" },
+            { cmd: "request 64K", blocks: [{ label: "A=128K", size: 128, used: true }, { label: "C=64K", size: 64, used: true, hi: true }, { label: "64K", size: 64, used: false }, { label: "B=256K", size: 256, used: true }, { label: "512K", size: 512, used: false }], desc: "<strong>request 64K (งาน C):</strong> นำช่องว่าง 128K มาแบ่งครึ่งเป็น 64K + 64K และจัดสรรให้ <strong>C=64K</strong>" },
+            { cmd: "request 256K", blocks: [{ label: "A=128K", size: 128, used: true }, { label: "C=64K", size: 64, used: true }, { label: "64K", size: 64, used: false }, { label: "B=256K", size: 256, used: true }, { label: "D=256K", size: 256, used: true, hi: true }, { label: "256K", size: 256, used: false }], desc: "<strong>request 256K (งาน D):</strong> นำช่องว่าง 512K ขวาสุดมาแบ่งครึ่งเป็น 256K + 256K และจัดสรรให้ <strong>D=256K</strong>" },
+            { cmd: "release B", blocks: [{ label: "A=128K", size: 128, used: true }, { label: "C=64K", size: 64, used: true }, { label: "64K", size: 64, used: false }, { label: "256K", size: 256, used: false, hi: true }, { label: "D=256K", size: 256, used: true }, { label: "256K", size: 256, used: false }], desc: "<strong>release B:</strong> คืนพื้นที่ 256K ของ B ให้ว่าง (ยังไม่รวมกับใคร เพราะคู่แฝดฝั่งซ้ายยังถูก A และ C ใช้งานอยู่)" },
+            { cmd: "release A", blocks: [{ label: "128K", size: 128, used: false, hi: true }, { label: "C=64K", size: 64, used: true }, { label: "64K", size: 64, used: false }, { label: "256K", size: 256, used: false }, { label: "D=256K", size: 256, used: true }, { label: "256K", size: 256, used: false }], desc: "<strong>release A:</strong> คืนพื้นที่ 128K ของ A ให้ว่าง (ยังไม่รวมกับคู่แฝดถัดไป เพราะช่องถัดไปถูกแบ่งเป็น C=64K อยู่)" },
+            { cmd: "request 75K", blocks: [{ label: "E=128K", size: 128, used: true, hi: true }, { label: "C=64K", size: 64, used: true }, { label: "64K", size: 64, used: false }, { label: "256K", size: 256, used: false }, { label: "D=256K", size: 256, used: true }, { label: "256K", size: 256, used: false }], desc: "<strong>request 75K (งาน E):</strong> ปัดขึ้นเป็น <strong>128K</strong> จึงเสียบลงในช่องว่าง 128K แรกสุดแทนที่ A เดิม (<strong>E=128K</strong>)" },
+            { cmd: "release C", blocks: [{ label: "E=128K", size: 128, used: true }, { label: "128K (รวมคู่แฝด)", size: 128, used: false, hi: true }, { label: "256K", size: 256, used: false }, { label: "D=256K", size: 256, used: true }, { label: "256K", size: 256, used: false }], desc: "<strong>release C (จุดเน้นวงแดง):</strong> คืนพื้นที่ 64K ทำให้ช่อง 64K คู่แฝดว่างทั้งคู่ ระบบจึง<strong>ยุบรวม 64K + 64K กลับเป็น 128K</strong> ทันที" },
+            { cmd: "release E", blocks: [{ label: "512K (รวมคู่แฝด)", size: 512, used: false, hi: true }, { label: "D=256K", size: 256, used: true }, { label: "256K", size: 256, used: false }], desc: "<strong>release E:</strong> คืน 128K ของ E &rarr; รวมกับคู่แฝด 128K เป็น 256K &rarr; แล้วรวมต่อกับคู่แฝด 256K กลายเป็นช่องว่างใหญ่ <strong>512K</strong>" },
+            { cmd: "release D", blocks: [{ label: "1 MB (คืนสภาพสมบูรณ์)", size: 1024, used: false, hi: true }], desc: "<strong>release D:</strong> คืน 256K ของ D &rarr; รวมกับคู่แฝด 256K ขวาสุดเป็น 512K &rarr; แล้วรวม 512K ซ้ายกับขวา กลับเป็นบล็อก <strong>1 MB</strong> สมบูรณ์" }
+        ];
+
+        function renderBuddyStep() {
+            const data = buddyStepsData[currentBuddyStep];
+            document.getElementById('buddy-step-badge').textContent = `Step ${currentBuddyStep + 1} / 11`;
+            document.getElementById('buddy-step-desc').innerHTML = data.desc;
+
+            document.getElementById('buddy-cmd-strip').innerHTML = buddyStepsData.map((s, idx) => {
+                const cls = idx === currentBuddyStep ? 'bg-purple-600 text-white font-bold shadow' : (idx < currentBuddyStep ? 'bg-purple-100 text-purple-800' : 'bg-slate-100 text-slate-600');
+                return `<button onclick="currentBuddyStep=${idx};renderBuddyStep();" class="px-2.5 py-1 rounded-lg transition ${cls}">${s.cmd}</button>`;
+            }).join('');
+
+            document.getElementById('buddy-bar-container').innerHTML = data.blocks.map(b => {
+                const widthPct = (b.size / 1024) * 100;
+                const bg = b.used
+                    ? (b.hi ? 'bg-indigo-600 text-white font-bold' : 'bg-slate-700 text-white font-semibold')
+                    : (b.hi ? 'bg-emerald-100 text-emerald-900 font-bold' : 'bg-white text-slate-600');
+                return `<div style="width: ${widthPct}%" class="h-full border-r border-slate-400 last:border-r-0 flex items-center justify-center text-center px-1 text-[11px] font-mono transition-all ${bg}">${b.label}</div>`;
+            }).join('');
+        }
+
+        function changeBuddyStep(delta) {
+            currentBuddyStep += delta;
+            if (currentBuddyStep < 0) currentBuddyStep = 0;
+            if (currentBuddyStep >= buddyStepsData.length) currentBuddyStep = buddyStepsData.length - 1;
+            renderBuddyStep();
+        }
+
+        function resetBuddySim() {
+            currentBuddyStep = 0;
+            renderBuddyStep();
+        }
+
+        // ==========================================
+        // 3. ข้อมูลแบบฝึกหัดข้อกา (ปรนัย 15 ข้อ)
+        // ==========================================
+        const mcqData = [
+            {
+                q: "1. องค์ประกอบใดภายในไมโครโปรเซสเซอร์ที่ทำหน้าที่คำนวณทางคณิตศาสตร์และเปรียบเทียบทางตรรกะ?",
+                options: ["Control Unit (CU)", "Arithmetic Logic Unit (ALU)", "Registers", "Cache Memory"],
+                ans: 1,
+                exp: "ALU (Arithmetic Logic Unit) ทำหน้าที่คำนวณทางคณิตศาสตร์และเปรียบเทียบทางตรรกะ ส่วน CU ทำหน้าที่ควบคุมการทำงาน"
+            },
+            {
+                q: "2. รีจิสเตอร์ใดทำหน้าที่เก็บ 'ที่อยู่ (Address) ของคำสั่งถัดไป' ที่จะถูกประมวลผล?",
+                options: ["Instruction Register (IR)", "Memory Address Register (MAR)", "Memory Buffer Register (MBR)", "Program Counter (PC)"],
+                ans: 3,
+                exp: "Program Counter (PC) จะเก็บที่อยู่ของคำสั่งถัดไปเสมอ ส่วน IR เก็บตัวคำสั่งที่เพิ่งอ่านเข้ามา"
+            },
+            {
+                q: "3. จากการทำงานของ CPU (1=Load, 2=Store, 5=Add) หากเริ่มต้น PC=300 (300: 1940, 301: 5941, 302: 2941) และ Memory 940=0003, 941=0002 เมื่อจบ Step 3 ค่าในรีจิสเตอร์ PC, IR และ AC จะเป็นเท่าใดตามลำดับ?",
+                options: ["PC=300, IR=1940, AC=0003", "PC=301, IR=5941, AC=0003", "PC=301, IR=5941, AC=0005", "PC=302, IR=2941, AC=0005"],
+                ans: 1,
+                exp: "ใน Step 3 (Fetch คำสั่งที่ 2) ค่า PC จะเพิ่มเป็น 301 ดึงคำสั่ง 5941 มาเก็บใน IR ส่วนค่า AC ยังคงเป็น 0003 จากคำสั่งก่อนหน้า"
+            },
+            {
+                q: "4. ในวงรอบคำสั่งของ CPU เมื่อจบ Execute Instruction แล้วพบว่าสถานะเป็น 'Interrupts Enabled' ขั้นตอนต่อไปคืออะไร?",
+                options: ["หยุดการทำงานทันที (HALT)", "ข้ามกลับไป Fetch Next Instruction ทันที", "เข้าสู่ Interrupt Cycle เพื่อตรวจสอบและจัดการการอินเทอร์รัพท์", "ล้างค่าในรีจิสเตอร์ทั้งหมด"],
+                ans: 2,
+                exp: "หากเปิดรับการอินเทอร์รัพท์ (Interrupts Enabled) CPU จะตรวจสอบสัญญาณขัดจังหวะก่อนที่จะวนกลับไปดึงคำสั่งถัดไป"
+            },
+            {
+                q: "5. การเข้าจังหวะของบัสแบบ Asynchronous ใช้สัญญาณคู่ใดในการตอบรับการทำงานระหว่าง Master และ Slave?",
+                options: ["BR และ BG", "MSYN และ SSYN", "CLK และ BUSY", "IF และ ID"],
+                ans: 1,
+                exp: "แบบ Asynchronous ไม่มีสัญญาณนาฬิกากลาง แต่ใช้การจับมือ (Handshaking) ผ่านสัญญาณ MSYN (Master Synchronization) และ SSYN (Slave Synchronization)"
+            },
+            {
+                q: "6. หากต้องการขยายขนาด ROM จาก 65,536 × 4 จำนวน 2 ตัว ให้กลายเป็น 65,536 × 8 จะต้องต่อสายสัญญาณอย่างไร?",
+                options: [
+                    "ต่อ Address Bus 16 bits และ Control Bus ร่วมกันทั้ง 2 ตัว และนำ Data Bus ฝั่งละ 4 bits มารวมกันเป็น 8 bits",
+                    "แยก Address Bus ออกเป็นฝั่งละ 8 bits และต่อ Data Bus ร่วมกัน 4 bits",
+                    "เพิ่ม Address Bus เป็น 17 bits และสลับการทำงานทีละชิป",
+                    "ต่อ Data Bus ขนานกันให้เหลือ 4 bits เท่าเดิม"
+                ],
+                ans: 0,
+                exp: "การขยายความกว้างข้อมูล (Word Length) จำนวนตำแหน่งยังเท่าเดิมคือ 65,536 (2^16) จึงใช้ Address Bus 16 bits และ Control Bus ร่วมกัน แล้วรวม Data Bus เป็น 4+4 = 8 bits"
+            },
+            {
+                q: "7. ข้อใดกล่าวถูกต้องเกี่ยวกับความสัมพันธ์ระหว่าง Reliability และ Availability?",
+                options: [
+                    "การเพิ่ม ECC Memory เป็นการเพิ่ม Reliability โดยตรง",
+                    "Reliability หมายถึงระบบยังพร้อมใช้งานหรือไม่ ส่วน Availability หมายถึงมีอะไรพังหรือไม่",
+                    "การเพิ่ม Availability ด้วยการใส่ฮาร์ดแวร์เพิ่ม อาจทำให้ Reliability ลดลงได้",
+                    "Reliability เพิ่มได้ด้วยการเพิ่มจำนวนชิ้นส่วนให้มากขึ้น"
+                ],
+                ans: 2,
+                exp: "Availability เพิ่มได้ด้วยการใส่ฮาร์ดแวร์สำรอง/แก้ไขข้อผิดพลาด (เช่น ECC) ซึ่งอาจทำให้มีชิ้นส่วนให้พังมากขึ้น (Reliability ลดลง)"
+            },
+            {
+                q: "8. หาก CPU เข้าถึงข้อมูล 500 ครั้ง พบข้อมูลใน Cache (Hit) 460 ครั้ง และไม่พบ (Miss) 40 ครั้ง โดยมี Hit Time = 2 ns และ Miss Penalty = 100 ns ค่า AMAT จะเป็นเท่าใด?",
+                options: ["8 ns", "10 ns", "12 ns", "92 ns"],
+                ans: 1,
+                exp: "Hit Ratio = 460/500 = 0.92 ทำให้ Miss Ratio = 0.08 ดังนั้น AMAT = 2 + (0.08 × 100) = 2 + 8 = 10 ns"
+            },
+            {
+                q: "9. การจัดตำแหน่งข้อมูล (Placement) แบบใดที่ใช้สูตร Cache Line = (Block Address) mod (Number of Cache Lines)?",
+                options: ["Fully Associative Mapping", "Set-Associative Mapping", "Direct Mapping", "Round-Robin Mapping"],
+                ans: 2,
+                exp: "Direct Mapping ใช้การหารเอาเศษ (mod) เพื่อกำหนดให้แต่ละบล็อกมีที่ลงตายตัวเพียง 1 ช่องใน Cache"
+            },
+            {
+                q: "10. นโยบายการแทนที่ข้อมูลใน Cache แบบใดที่ใช้บิตพิเศษที่เรียกว่า 'USE bit' ในการติดตามการใช้งาน?",
+                options: ["FIFO (First-In First-Out)", "LRU (Least Recently Used)", "LFU (Least Frequently Used)", "Random Replacement"],
+                ans: 1,
+                exp: "LRU จะตั้งค่า USE bit = 1 ให้กับเวิร์ดที่ถูกเรียกใช้ล่าสุด และตั้งค่าของเวิร์ดอื่นในแถวเป็น 0 เพื่อหาตัวที่ไม่ได้ใช้งานมานานที่สุด"
+            },
+            {
+                q: "11. ในกระบวนการ LFU Cache Elimination Process จากสถานะเริ่มต้น A(32), B(30), C(26), D(26), E(25) เมื่อมีการเรียก D, B และ F ตามลำดับ ข้อมูลใดจะถูกคัดออก (Eliminate)?",
+                options: ["A(32)", "C(26)", "D(27)", "E(25)"],
+                ans: 3,
+                exp: "LFU คัดข้อมูลที่มีความถี่ในการใช้งานน้อยที่สุดออกไปก่อน ซึ่งก็คือ E(25) ที่อยู่ตำแหน่งท้ายสุด (Rear)"
+            },
+            {
+                q: "12. ปรากฏการณ์ Belady's Anomaly หมายถึงข้อใด?",
+                options: [
+                    "การเพิ่มจำนวนเฟรมหน่วยความจำ แต่กลับทำให้เกิด Page Fault มากขึ้น",
+                    "การที่อัลกอริทึม LRU เกิด Page Fault มากกว่า Optimal เสมอ",
+                    "การค้นหาใน TLB ไม่พบข้อมูลทำให้ระบบหยุดทำงาน",
+                    "การรวมพื้นที่หน่วยความจำใน Buddy System ล้มเหลว"
+                ],
+                ans: 0,
+                exp: "Belady's Anomaly คือการเพิ่มเฟรมแล้วกลับเกิด Page Fault มากขึ้น (เกิดกับ FIFO แต่ไม่เกิดกับ Stack Algorithms เช่น LRU และ Optimal)"
+            },
+            {
+                q: "13. ในระบบ Paging เมื่อเกิดเหตุการณ์ TLB Miss ระบบจะต้องดำเนินการอย่างไรต่อ?",
+                options: [
+                    "โหลดหน้าข้อมูลจาก Secondary Memory ทันที",
+                    "เข้าไปค้นหาหมายเลขเฟรมใน Page Table แทน",
+                    "สลับโปรเซสกลับไปที่สถานะ Ready",
+                    "แทรก Bubble ในท่อไปป์ไลน์"
+                ],
+                ans: 1,
+                exp: "เมื่อหาไม่พบใน TLB (TLB Miss) ระบบจะลงไปเปิดค้นหาหมายเลขเฟรมใน Page Table หากยังไม่มีใน Page Table จึงจะเกิด Page Fault"
+            },
+            {
+                q: "14. เมื่อโปรเซสที่อยู่ในสถานะ Running ทำงานครบตามเวลาที่กำหนด (Timeout) โปรเซสจะย้ายไปสถานะใด?",
+                options: ["Blocked / Waiting", "Suspend", "Ready", "Exit"],
+                ans: 2,
+                exp: "เมื่อหมดโควตาเวลา (Timeout) โปรเซสจะถูกสลับกลับไปรอคิวที่สถานะ Ready เพื่อรอรอบการทำงานถัดไป"
+            },
+            {
+                q: "15. วิธีแก้ปัญหา Data Hazards ในไปป์ไลน์ด้วยการสลับเอาคำสั่งอื่นที่ไม่เกี่ยวข้องกับข้อมูลที่เป็นปัญหามาแทรกคั่นกลางเรียกว่าอะไร?",
+                options: ["Stalling", "Forwarding", "Reordering", "Branching"],
+                ans: 2,
+                exp: "Reordering คือการจัดเรียงลำดับคำสั่งใหม่โดยเอาคำสั่งอิสระมาคั่นกลาง ส่วน Stalling คือการแทรก Bubble และ Forwarding คือการส่งค่าตรง"
+            },
+            {
+                q: "16. ในรหัสคำสั่งเครื่องขนาด 4 หลัก '5941' (กำหนด 1=Load, 2=Store, 5=Add) ตัวเลข '5' และ '941' หมายถึงอะไรตามลำดับ?",
+                options: [
+                    "5 คือ Address และ 941 คือ Opcode",
+                    "5 คือ Opcode (คำสั่ง Add) และ 941 คือ Address ของข้อมูลใน Memory",
+                    "5 คือจำนวนรอบการทำงาน และ 941 คือค่าในรีจิสเตอร์ AC",
+                    "5 คือหมายเลขรีจิสเตอร์ PC และ 941 คือค่าใน IR"
+                ],
+                ans: 1,
+                exp: "ตัวเลขหลักแรก (5) คือ Opcode แทนคำสั่ง Add ส่วนตัวเลข 3 หลักหลัง (941) คือที่อยู่ (Address) ใน Memory ที่เก็บข้อมูลตัวตั้งบวกไว้"
+            },
+            {
+                q: "17. รีจิสเตอร์ใดใน CPU ที่ทำหน้าที่คล้ายหน้าจอเครื่องคิดเลข คือเก็บค่าข้อมูลที่โหลดเข้ามาและเก็บผลลัพธ์จากการคำนวณบวกเลขชั่วคราว?",
+                options: ["PC (Program Counter)", "IR (Instruction Register)", "AC (Accumulator)", "MAR (Memory Address Register)"],
+                ans: 2,
+                exp: "AC (Accumulator) ทำหน้าที่สะสมผลลัพธ์ชั่วคราว เช่น โหลดค่า 0003 มาเก็บไว้ แล้วนำ 0002 มาบวกเพิ่มจนได้ 0005"
+            },
+            {
+                q: "18. จากภาพการทำงานของ CPU (1=Load, 2=Store, 5=Add) หากเปลี่ยนข้อมูลเริ่มต้นใน Memory ช่อง 940 เป็น '0010' และช่อง 941 เป็น '0025' เมื่อทำงานครบทั้ง 6 Step ค่าใน Memory ช่อง 941 จะเปลี่ยนเป็นเท่าใด?",
+                options: ["0010", "0025", "0035", "2941"],
+                ans: 2,
+                exp: "Step 2 โหลด 0010 จาก 940 ใส่ AC -> Step 4 นำ 0025 จาก 941 มาบวกกับ AC ได้ 0035 -> Step 6 ทำคำสั่ง 2941 (Store) นำค่า AC (0035) ไปเขียนทับลง Memory ช่อง 941"
+            }
+        ];
+
+        function renderMcq() {
+            const container = document.getElementById('mcq-container');
+            container.innerHTML = mcqData.map((item, qIdx) => `
+                <div id="mcq-card-${qIdx}" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+                    <div class="font-bold text-slate-800 text-base">${item.q}</div>
+                    <div class="space-y-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <label id="mcq-opt-${qIdx}-${oIdx}" class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition text-sm">
+                                <input type="radio" name="mcq-${qIdx}" value="${oIdx}" class="text-indigo-600 focus:ring-indigo-500">
+                                <span>${['ก.', 'ข.', 'ค.', 'ง.'][oIdx]} ${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div class="flex items-center justify-between pt-2">
+                        <button onclick="checkSingleMcq(${qIdx})" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 px-3 py-1.5 rounded-lg">ตรวจข้อนี้</button>
+                    </div>
+                    <div id="mcq-exp-${qIdx}" class="hidden p-3 rounded-xl bg-slate-100 text-xs text-slate-800 border-l-4 border-indigo-500">
+                        <strong>เฉลย: ${['ก.', 'ข.', 'ค.', 'ง.'][item.ans]}</strong> — ${item.exp}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkSingleMcq(qIdx) {
+            const selected = document.querySelector(`input[name="mcq-${qIdx}"]:checked`);
+            const expBox = document.getElementById(`mcq-exp-${qIdx}`);
+            expBox.classList.remove('hidden');
+
+            // Reset option styles
+            mcqData[qIdx].options.forEach((_, oIdx) => {
+                const label = document.getElementById(`mcq-opt-${qIdx}-${oIdx}`);
+                label.classList.remove('bg-emerald-50', 'border-emerald-500', 'bg-red-50', 'border-red-500');
+            });
+
+            const correctIdx = mcqData[qIdx].ans;
+            document.getElementById(`mcq-opt-${qIdx}-${correctIdx}`).classList.add('bg-emerald-50', 'border-emerald-500');
+
+            if (selected) {
+                const userVal = parseInt(selected.value);
+                if (userVal !== correctIdx) {
+                    document.getElementById(`mcq-opt-${qIdx}-${userVal}`).classList.add('bg-red-50', 'border-red-500');
+                    expBox.classList.remove('border-indigo-500', 'border-emerald-500');
+                    expBox.classList.add('border-red-500', 'bg-red-50');
+                } else {
+                    expBox.classList.remove('border-indigo-500', 'border-red-500');
+                    expBox.classList.add('border-emerald-500', 'bg-emerald-50');
+                }
+            }
+        }
+
+        function gradeAllMcq() {
+            let score = 0;
+            mcqData.forEach((item, qIdx) => {
+                checkSingleMcq(qIdx);
+                const selected = document.querySelector(`input[name="mcq-${qIdx}"]:checked`);
+                if (selected && parseInt(selected.value) === item.ans) {
+                    score++;
+                }
+            });
+
+            const banner = document.getElementById('mcq-score-banner');
+            banner.classList.remove('hidden');
+            document.getElementById('mcq-score-val').textContent = score;
+            document.getElementById('mcq-score-msg').textContent = score >= 15 ? "ยอดเยี่ยมมาก! คุณแม่นเนื้อหาพร้อมเข้าห้องสอบแล้ว" : "ทบทวนคำอธิบายในข้อที่ผิดอีกครั้ง รับรองคะแนนพุ่งแน่นอน!";
+            banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetMcq() {
+            document.getElementById('mcq-score-banner').classList.add('hidden');
+            renderMcq();
+        }
+
+        // ==========================================
+        // 4. ข้อมูลแบบฝึกหัดข้อเขียน (10 ข้อ)
+        // ==========================================
+        const essayData = [
+            {
+                q: "ข้อ 1. (บทที่ 1 - สไลด์ 2 & 3) จงอธิบายหน้าที่ของรีจิสเตอร์ PC, IR, MAR, MBR และไล่การทำงานของ CPU ตั้งแต่ Step 1 ถึง Step 6 เมื่อกำหนด 1=Load, 2=Store, 5=Add และเริ่มต้น PC=300 (300: 1940, 301: 5941, 302: 2941, 940: 0003, 941: 0002)",
+                ans: `<strong>1. หน้าที่ของรีจิสเตอร์:</strong><br>
+                • <strong>PC (Program Counter):</strong> เก็บที่อยู่ของคำสั่งถัดไปที่จะถูกประมวลผล<br>
+                • <strong>IR (Instruction Register):</strong> เก็บตัวคำสั่งเครื่องที่เพิ่งอ่านเข้ามาใน CPU<br>
+                • <strong>MAR (Memory Address Register):</strong> เก็บตำแหน่งที่อยู่ที่อ้างถึงในหน่วยความจำหลัก<br>
+                • <strong>MBR (Memory Buffer Register):</strong> เก็บข้อมูลขนาด 1 Word ล่าสุดที่อ่านเข้ามาหรือเตรียมบันทึกลงหน่วยความจำ<br><br>
+                <strong>2. ลำดับการทำงาน Step 1–6:</strong><br>
+                • <strong>Step 1 (Fetch):</strong> PC=300 ดึงคำสั่ง 1940 มาเก็บใน IR<br>
+                • <strong>Step 2 (Execute):</strong> รหัส 1 (Load) โหลดข้อมูลจาก 940 (0003) ใส่ AC ทำให้ AC=0003<br>
+                • <strong>Step 3 (Fetch):</strong> PC เพิ่มเป็น 301 ดึงคำสั่ง 5941 มาเก็บใน IR<br>
+                • <strong>Step 4 (Execute):</strong> รหัส 5 (Add) นำข้อมูลจาก 941 (0002) มาบวกกับ AC (3+2=5) ทำให้ AC=0005<br>
+                • <strong>Step 5 (Fetch):</strong> PC เพิ่มเป็น 302 ดึงคำสั่ง 2941 มาเก็บใน IR<br>
+                • <strong>Step 6 (Execute):</strong> รหัส 2 (Store) นำค่า AC (0005) ไปเขียนทับลง Memory Address 941`
+            },
+            {
+                q: "ข้อ 2. (บทที่ 1 - สไลด์ 10 & 11) จงเปรียบเทียบการเข้าจังหวะของบัสแบบ Synchronous และ Asynchronous พร้อมอธิบายขั้นตอนการทำงานของสัญญาณ MSYN, SSYN และหน้าที่ของ Arbiter Control Bus",
+                ans: `<strong>1. Synchronous vs Asynchronous:</strong><br>
+                • <strong>Synchronous:</strong> มีอุปกรณ์หนึ่งบนบัสที่มีเครื่องกำเนิดสัญญาณนาฬิกา ส่งสัญญาณ 0 และ 1 เป็นช่วงเวลาคงที่<br>
+                • <strong>Asynchronous:</strong> ไม่มีสัญญาณนาฬิกากลาง ใช้การส่งสัญญาณตอบรับ (Handshaking): Master วาง Address/Data/Control ลงบัสและเปิด <strong>MSYN</strong> &rarr; Slave ทำงานเสร็จแล้วเปิด <strong>SSYN</strong> &rarr; Master ปลดปล่อย MSYN และส่งสัญญาณปลดปล่อย SSYN<br><br>
+                <strong>2. Arbiter Control Bus:</strong><br>
+                • <strong>BR (Bus Request):</strong> อุปกรณ์ส่งขอสิทธิ์ใช้บัสไปยัง Arbiter<br>
+                • <strong>BG (Bus Grant):</strong> Arbiter ส่งกลับเพื่ออนุญาตให้ควบคุมบัส<br>
+                • <strong>BUSY (Bus Busy):</strong> อุปกรณ์ที่กำลังใช้บัสส่งแจ้งตัวอื่นว่าบัสไม่ว่าง<br>
+                • <strong>CLK (Clock):</strong> สัญญาณนาฬิกาสำหรับซิงโครไนซ์จังหวะ`
+            },
+            {
+                q: "ข้อ 3. (บทที่ 2 - สไลด์ 8) จงอธิบายวิธีการนำชิป ROM ขนาด 65,536 × 4 จำนวน 2 ตัว มาต่อขยายความยาวของ Memory ให้เป็นขนาด 65,536 × 8 โดยอธิบายการเชื่อมต่อของ Address Bus, Control Bus และ Data Bus",
+                ans: `• <strong>Address Bus (16 bits):</strong> ต่อสาย Address bus ทั้ง 16 เส้นเข้ากับทั้ง ROM 1 และ ROM 2 ร่วมกัน เพราะจำนวนตำแหน่งอ้างอิงยังเท่าเดิมคือ 65,536 ตำแหน่ง (2<sup>16</sup>)<br>
+                • <strong>Control Bus:</strong> ต่อร่วมกันทั้ง 2 ชิป เพื่อสั่งให้ทั้งสองตัวทำงานและส่งข้อมูลออกมาพร้อมกัน<br>
+                • <strong>Data Bus (8 bits):</strong> แยกการต่อ Data bus ของแต่ละชิปแล้วนำมาต่อเรียงกัน (ROM 1 รับผิดชอบ 4 bits แรก และ ROM 2 รับผิดชอบ 4 bits หลัง รวมเป็น 8 bits)`
+            },
+            {
+                q: "ข้อ 4. (บทที่ 2 - สไลด์ 17) จงอธิบายความแตกต่างระหว่าง Reliability และ Availability พร้อมระบุวิธีการปรับปรุงของแต่ละตัว และผลกระทบที่เกิดขึ้นเมื่อเพิ่ม Availability",
+                ans: `• <strong>Reliability (ความน่าเชื่อถือ):</strong> ถามว่า "มีอะไรพังไหม (Is anything broken?)" ปรับปรุงได้โดย 1) ปรับสภาพแวดล้อมให้ดีขึ้น 2) ใช้ชิ้นส่วนที่ทนทานขึ้น 3) ออกแบบให้ใช้ชิ้นส่วนน้อยลง<br>
+                • <strong>Availability (ความพร้อมใช้งาน):</strong> ถามว่า "ระบบยังพร้อมให้ผู้ใช้ทำงานต่อได้ไหม (Is the system still available?)" ปรับปรุงได้โดยการเพิ่มฮาร์ดแวร์ เช่น <strong>การเพิ่ม ECC บน Memory</strong><br>
+                • <strong>ผลกระทบ:</strong> การเพิ่ม Availability ด้วยการใส่ฮาร์ดแวร์เพิ่ม อาจทำให้ Reliability ลดลง (เพราะมีจำนวนชิ้นส่วนที่อาจเสียหายเพิ่มขึ้น)`
+            },
+            {
+                q: "ข้อ 5. (บทที่ 3 - สไลด์ 27–29) กำหนดให้โปรแกรมหนึ่งเข้าถึงหน่วยความจำ 400 ครั้ง เกิด Cache Hit 368 ครั้ง หาก Hit Time = 1 ns และ Miss Penalty = 100 ns จงคำนวณหา Hit Ratio, Miss Ratio และ AMAT พร้อมประเมินประสิทธิภาพ",
+                ans: `• <strong>จำนวน Miss:</strong> 400 - 368 = 32 ครั้ง<br>
+                • <strong>Hit Ratio:</strong> 368 / 400 = <strong>0.92 (92%)</strong> — อยู่ในเกณฑ์ที่ยอมรับได้เพราะ &ge; 0.9<br>
+                • <strong>Miss Ratio:</strong> 1 - 0.92 = <strong>0.08 (8%)</strong><br>
+                • <strong>AMAT:</strong> Hit Time + (Miss Ratio × Miss Penalty) = 1 + (0.08 × 100) = 1 + 8 = <strong>9 ns</strong>`
+            },
+            {
+                q: "ข้อ 6. (บทที่ 3 - สไลด์ 7 & 30–31) จงอธิบายความแตกต่างของ Placement Mapping ทั้ง 3 ประเภท พร้อมระบุสูตรของ Direct Mapping และอธิบายการทำงานเมื่อเกิด Cache Miss ที่ Address 02006",
+                ans: `<strong>1. Placement Mapping 3 แบบ:</strong><br>
+                • <strong>Direct Mapping:</strong> แมปบล็อกไปยังตำแหน่งเดียวที่ตายตัวใน Cache สูตร: <code>Cache Line = (Block Address) mod (Number of Cache Lines)</code><br>
+                • <strong>Fully Associative:</strong> เก็บตำแหน่งใดก็ได้ใน Cache ค้นหาด้วย Tag Matching<br>
+                • <strong>Set-Associative:</strong> แบ่ง Cache เป็นหลาย Set แมปบล็อกลง Set ที่กำหนด แต่ภายใน Set เลือกเก็บได้หลายช่อง<br><br>
+                <strong>2. การทำงานเมื่อ Address 02006 เกิด Cache Miss:</strong><br>
+                นำ 02006 จาก Argument register ไปหาใน Cache ไม่พบ (Miss) &rarr; ไปค้นหาใน Main Memory พบข้อมูล <code>1470</code> &rarr; คัดลอกทั้ง Address <code>02006</code> และ Data <code>1470</code> มาบันทึกเพิ่มลงใน Cache`
+            },
+            {
+                q: "ข้อ 7. (บทที่ 3 - สไลด์ 6 & 32–33) จงเปรียบเทียบนโยบายการแทนที่ข้อมูลแบบ LRU และ LFU พร้อมอธิบายกระบวนการ LFU Cache Elimination Process จากสถานะเริ่มต้น A(32), B(30), C(26), D(26), E(25) เมื่อมีการเรียก D, B และ F ตามลำดับ",
+                ans: `• <strong>LRU vs LFU:</strong> LRU ลบข้อมูลที่ไม่ได้ใช้งานมานานที่สุด (ใช้ USE bit) ส่วน LFU ลบข้อมูลที่ถูกใช้งานน้อยครั้งที่สุด (นับจำนวนความถี่)<br>
+                • <strong>ลำดับการทำงาน LFU:</strong><br>
+                1. เรียก D &rarr; ความถี่ D เพิ่มจาก 26 เป็น 27<br>
+                2. จัดเรียงใหม่ให้ D(27) ขึ้นหน้า C(26) จากนั้นเรียก B &rarr; ความถี่ B เพิ่มจาก 30 เป็น 31<br>
+                3. เรียก F &rarr; เกิด Cache Miss และแคชเต็ม<br>
+                4. คัดข้อมูลที่อยู่ท้ายสุด (Rear) ที่มีความถี่ต่ำสุดคือ <strong>E(25)</strong> ออก (Eliminate) แล้วใส่ <strong>F(1)</strong> เข้าไปแทนที่`
+            },
+            {
+                q: "ข้อ 8. (บทที่ 4 - สไลด์ 9, 12–14) จงอธิบายขั้นตอนการแปลง Logical Address ผ่าน Page Table และ TLB (กรณี TLB Hit, TLB Miss, Page Fault) รวมถึงความหมายของปรากฏการณ์ Belady's Anomaly",
+                ans: `• <strong>การแปลงที่อยู่ & TLB:</strong> CPU ส่ง Logical Address (Page #, Offset) ไปค้นใน TLB ก่อน หากพบ (<strong>TLB Hit</strong>) จะได้ Frame # รวมกับ Offset เป็น Real Address ทันที หากไม่พบ (<strong>TLB Miss</strong>) จะไปหาใน <strong>Page Table</strong> แต่ถ้าใน Page Table ก็ยังไม่มีหน้านั้น จะเกิด <strong>Page Fault</strong> เพื่อโหลดหน้าข้อมูลจาก Secondary Memory<br>
+                • <strong>Belady's Anomaly:</strong> คือปรากฏการณ์ที่การเพิ่มจำนวนเฟรมหน่วยความจำให้กระบวนการ กลับส่งผลให้เกิด Page Fault มากขึ้น (พบใน FIFO) แต่จะไม่เกิดกับกลุ่ม Stack Algorithms เช่น LRU และ Optimal`
+            },
+            {
+                q: "ข้อ 9. (บทที่ 4 & 5 - สไลด์ 13, 16, 18) จงอธิบายหลักการของ 1) การสับเปลี่ยนหน้าแบบ Second Chance 2) การรวมพื้นที่ใน Buddy System และ 3) ความแตกต่างของ CPU Scheduling แบบ Preemptive กับ Non-preemptive",
+                ans: `• <strong>Second Chance:</strong> ใช้บิตอ้างอิง (0 หรือ 1) กำกับหน้าในคิว FIFO หากหน้าที่จะถูกเอาออกมีบิตเป็น 1 จะให้โอกาสครั้งที่สองโดยรีเซ็ตบิตเป็น 0 แล้วข้ามไปเอาหน้าถัดไปออกแทน<br>
+                • <strong>Buddy System:</strong> แบ่งพื้นที่เป็นขนาด 2<sup>n</sup> เมื่อมีการคืนพื้นที่ (Release) ของบล็อกคู่แฝดที่มีขนาดเท่ากันและอยู่ติดกัน ระบบจะรวมกลับเป็นบล็อกใหญ่ขึ้นเรื่อยๆ จนคืนเป็นขนาดเริ่มต้น (1 MB)<br>
+                • <strong>Preemptive vs Non-preemptive:</strong> Preemptive สามารถหยุดโปรเซสที่กำลังใช้ CPU กลางคันเพื่อให้ตัวอื่นทำแทนได้ ส่วน Non-preemptive ต้องรอให้โปรเซสทำงานเสร็จหรือหยุดรอ I/O เอง`
+            },
+            {
+                q: "ข้อ 10. (บทที่ 6 - สไลด์ 20–25) จงระบุ 5 ขั้นตอนของไปป์ไลน์ ประเภทของ Pipeline Hazards 3 ชนิด และอธิบายวิธีแก้ปัญหา Data Hazards ทั้ง 3 วิธี (Stalling, Forwarding, Reordering)",
+                ans: `• <strong>5 ขั้นตอนของไปป์ไลน์:</strong> 1) IF (Instruction Fetch) 2) ID (Instruction Decode) 3) EX (Execution) 4) MEM (Memory Access) 5) WB (Write Back)<br>
+                • <strong>Hazards 3 ชนิด:</strong> 1) Structural Hazards (ฮาร์ดแวร์ชนกัน) 2) Data Hazards (ข้อมูลยังไม่พร้อม) 3) Control Hazards (คำสั่งเงื่อนไข/กระโดด)<br>
+                • <strong>วิธีแก้ Data Hazards:</strong><br>
+                1. <strong>Stalling:</strong> แทรกจังหวะว่าง (Bubble) เพื่อรอให้คำสั่งแรกเขียนข้อมูลเสร็จก่อน<br>
+                2. <strong>Forwarding:</strong> ส่งต่อผลลัพธ์ใหม่ไปยังขั้นตอนถัดไปโดยตรงทันทีโดยไม่ต้องรอ WB<br>
+                3. <strong>Reordering:</strong> สลับเอาคำสั่งอื่นที่ไม่เกี่ยวข้องกับข้อมูลที่เป็นปัญหามาแทรกคั่นกลาง`
+            },
+            {
+                q: "ข้อ 11. (โจทย์ประยุกต์ CPU Step 1–6 - สไลด์ 3) กำหนดรหัสคำสั่ง 1=Load, 2=Store, 5=Add หากเริ่มต้น PC=500 โดยใน Memory เก็บคำสั่ง 500: 1800, 501: 5801, 502: 2800 และเก็บข้อมูล 800: 0012, 801: 0008 จงแสดงค่าของ PC, IR, AC และข้อมูลใน Memory ช่อง 800 ตั้งแต่ Step 1 ถึง Step 6",
+                ans: `• <strong>Step 1 (Fetch):</strong> PC = 500, IR = 1800, AC = ว่าง (ดึงคำสั่งแรกจากช่อง 500)<br>
+                • <strong>Step 2 (Execute):</strong> PC = 500, IR = 1800, AC = <strong>0012</strong> (รหัส 1 Load ค่าจากช่อง 800 คือ 0012 มาใส่ AC)<br>
+                • <strong>Step 3 (Fetch):</strong> PC = <strong>501</strong>, IR = <strong>5801</strong>, AC = 0012 (เพิ่ม PC และดึงคำสั่งถัดไปจากช่อง 501)<br>
+                • <strong>Step 4 (Execute):</strong> PC = 501, IR = 5801, AC = <strong>0020</strong> (รหัส 5 Add นำค่าจากช่อง 801 คือ 0008 มาบวกกับ AC: 12 + 8 = 20)<br>
+                • <strong>Step 5 (Fetch):</strong> PC = <strong>502</strong>, IR = <strong>2800</strong>, AC = 0020 (เพิ่ม PC และดึงคำสั่งที่สามจากช่อง 502)<br>
+                • <strong>Step 6 (Execute):</strong> PC = 502, IR = 2800, AC = 0020 และ <strong>Memory ช่อง 800 เปลี่ยนจาก 0012 เป็น 0020</strong> (รหัส 2 Store นำค่าจาก AC ไปบันทึกทับลงช่อง 800)`
+            }
+        ];
+
+        function renderEssay() {
+            const container = document.getElementById('essay-container');
+            container.innerHTML = essayData.map((item, idx) => `
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+                    <div class="font-bold text-slate-900 text-base leading-relaxed">${item.q}</div>
+                    <textarea rows="3" placeholder="พิมพ์ฝึกเขียนคำตอบของคุณที่นี่ก่อนกดดูเฉลย..." class="w-full p-3 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 outline-none bg-slate-50"></textarea>
+                    <div>
+                        <button onclick="toggleEssayAns(${idx})" id="essay-btn-${idx}" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-2">
+                            <i class="fa-solid fa-eye"></i> ดูเฉลยและแนวทางการเขียนตอบ
+                        </button>
+                    </div>
+                    <div id="essay-ans-${idx}" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-slate-800 leading-relaxed">
+                        ${item.ans}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleEssayAns(idx) {
+            const ansBox = document.getElementById(`essay-ans-${idx}`);
+            const btn = document.getElementById(`essay-btn-${idx}`);
+            if (ansBox.classList.contains('hidden')) {
+                ansBox.classList.remove('hidden');
+                btn.innerHTML = '<i class="fa-solid fa-eye-slash"></i> ซ่อนเฉลย';
+            } else {
+                ansBox.classList.add('hidden');
+                btn.innerHTML = '<i class="fa-solid fa-eye"></i> ดูเฉลยและแนวทางการเขียนตอบ';
+            }
+        }
+
+        // Initialize App on Load
+        window.onload = function () {
+            renderLfuStep();
+            renderCacheMissSim();
+            setTlbMode('hit');
+            renderSecondChance();
+            renderBuddyStep();
+            calculateAmat();
+            calculateDirectMap();
+            renderMcq();
+            renderEssay();
+        };
+    </script>
+</body>
+</html>
